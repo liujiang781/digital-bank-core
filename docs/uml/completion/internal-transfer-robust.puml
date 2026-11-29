@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 本行转账双边一致性 鲁棒图
+actor "客户" as A
+boundary "TransferController" as B
+control "TransferService\nPostingService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "Transaction" as E0
+C --> E0 : 读取 / 更新
+entity "AccountReservation" as E1
+C --> E1 : 读取 / 更新
+entity "FundEntry" as E2
+C --> E2 : 读取 / 更新
+note bottom of C
+付款账户本人；收款账户可接收新转入
+end note
+@enduml

@@ -1,0 +1,787 @@
+{
+  "executed_at": "2026-11-29T11:25:08.785535+08:00",
+  "baseline": "3624ddb6b9911eb3f7809573e1213d0df2bf3420",
+  "environment": "Windows; JDK21; five real services + gateway routing; private H2 TCP in MySQL mode; converted current 22-table DDL; no MySQL",
+  "clients": 10,
+  "warmup_seconds": 60,
+  "measurement_seconds": 120,
+  "pacing_seconds": 1.0,
+  "java_max_heap_per_service_mb": 256,
+  "active_processors_per_service": 4,
+  "scope": "risk-service old-JAR rollback and roll-forward against the same isolated current 22-table H2 schema; other services stay current; pending deposit preserved and converged",
+  "scenarios": {},
+  "checks": [
+    {
+      "name": "login UID-000001",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "login UID-000002",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "initial invariant",
+      "passed": true,
+      "details": {
+        "accountId": "ACC_S2_001",
+        "currency": "CNY",
+        "status": "ACTIVE",
+        "bookBalance": "50000.00",
+        "reservedAmount": "0.00",
+        "availableBalance": "50000.00"
+      }
+    },
+    {
+      "name": "deposit terminal",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "tradeNo": "TRD2026112934B84040"
+      }
+    },
+    {
+      "name": "replay original trade",
+      "passed": true,
+      "details": {
+        "tradeNo": "TRD2026112934B84040"
+      }
+    },
+    {
+      "name": "deposit once with exact ledger",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50001.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50001.00"
+        },
+        "entries": [
+          {
+            "entryId": "5b63c80ab2354283a230a968b73bca7d",
+            "tradeNo": "TRD2026112934B84040",
+            "entryRole": "DEPOSIT_IN",
+            "businessType": "DEPOSIT",
+            "direction": "CREDIT",
+            "amount": "1.00",
+            "bookBalanceAfter": "50001.00",
+            "occurredAt": "2026-11-29T11:24:43.511116+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "conflict 409",
+      "passed": true,
+      "details": {
+        "status": 409
+      }
+    },
+    {
+      "name": "conflict no funds",
+      "passed": true,
+      "details": {
+        "after": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50001.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50001.00"
+        }
+      }
+    },
+    {
+      "name": "withdrawal terminal and payer",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "tradeNo": "TRD20261129CABBA068",
+        "before": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50001.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50001.00"
+        },
+        "after": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49999.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "49999.00"
+        },
+        "entries": [
+          {
+            "entryId": "740b771488ff42fa99311373d4559b49",
+            "tradeNo": "TRD20261129CABBA068",
+            "entryRole": "WITHDRAW_OUT",
+            "businessType": "WITHDRAWAL",
+            "direction": "DEBIT",
+            "amount": "2.00",
+            "bookBalanceAfter": "49999.00",
+            "occurredAt": "2026-11-29T11:24:44.050767+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "withdrawal replay no funds",
+      "passed": true,
+      "details": {
+        "tradeNo": "TRD20261129CABBA068"
+      }
+    },
+    {
+      "name": "internal terminal and payer",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "tradeNo": "TRD202611293D79432C",
+        "before": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49999.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "49999.00"
+        },
+        "after": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49998.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "49998.00"
+        },
+        "entries": [
+          {
+            "entryId": "02081a7a2c6d41cebf51a0a770b7adff",
+            "tradeNo": "TRD202611293D79432C",
+            "entryRole": "TRANSFER_OUT",
+            "businessType": "INTERNAL_TRANSFER",
+            "direction": "DEBIT",
+            "amount": "1.00",
+            "bookBalanceAfter": "49998.00",
+            "occurredAt": "2026-11-29T11:24:44.509224+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "internal replay no funds",
+      "passed": true,
+      "details": {
+        "tradeNo": "TRD202611293D79432C"
+      }
+    },
+    {
+      "name": "internal payee and dual ledger",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "ACC_S2_002",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "30000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "30000.00"
+        },
+        "after": {
+          "accountId": "ACC_S2_002",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "30001.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "30001.00"
+        },
+        "payeeEntries": [
+          {
+            "entryId": "7faa89840fce4f209613dae4fc46ec64",
+            "tradeNo": "TRD202611293D79432C",
+            "entryRole": "TRANSFER_IN",
+            "businessType": "INTERNAL_TRANSFER",
+            "direction": "CREDIT",
+            "amount": "1.00",
+            "bookBalanceAfter": "30001.00",
+            "occurredAt": "2026-11-29T11:24:44.510224+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "external terminal and payer",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "tradeNo": "TRD2026112956A0AE69",
+        "before": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49998.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "49998.00"
+        },
+        "after": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49997.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "49997.00"
+        },
+        "entries": [
+          {
+            "entryId": "d864d72e90d94264a3cd3525d1e7581d",
+            "tradeNo": "TRD2026112956A0AE69",
+            "entryRole": "TRANSFER_OUT",
+            "businessType": "EXTERNAL_TRANSFER",
+            "direction": "DEBIT",
+            "amount": "1.00",
+            "bookBalanceAfter": "49997.00",
+            "occurredAt": "2026-11-29T11:24:45.021314+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "external replay no funds",
+      "passed": true,
+      "details": {
+        "tradeNo": "TRD2026112956A0AE69"
+      }
+    },
+    {
+      "name": "performance identity 0",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 1",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 2",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 3",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 4",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 5",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 6",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 7",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 8",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance identity 9",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "performance exact balance 0",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-0",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-0",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 1",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-1",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-1",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 2",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-2",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-2",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 3",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-3",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-3",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 4",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-4",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-4",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 5",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-5",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-5",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 6",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-6",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-6",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 7",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-7",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-7",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 8",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-8",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-8",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance exact balance 9",
+      "passed": true,
+      "details": {
+        "before": {
+          "accountId": "PERF-ACC-9",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "after": {
+          "accountId": "PERF-ACC-9",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "50000.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "50000.00"
+        },
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "performance unique trades",
+      "passed": true,
+      "details": {
+        "successful_writes": 0
+      }
+    },
+    {
+      "name": "rollback risk identity",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "rollback baseline rules",
+      "passed": true,
+      "details": {
+        "rules": [
+          {
+            "ruleId": "RK-01",
+            "ruleType": "ACCOUNT_STATUS",
+            "depositSingleLimit": null,
+            "outgoingSingleLimit": null,
+            "outgoingDailyLimit": null,
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          },
+          {
+            "ruleId": "RK-02",
+            "ruleType": "LIMIT_POLICY",
+            "depositSingleLimit": "50000.00",
+            "outgoingSingleLimit": "10000.00",
+            "outgoingDailyLimit": "50000.00",
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          },
+          {
+            "ruleId": "RK-06",
+            "ruleType": "FREQUENCY_MONITOR",
+            "depositSingleLimit": null,
+            "outgoingSingleLimit": null,
+            "outgoingDailyLimit": null,
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rollback pending fixture",
+      "passed": true,
+      "details": {
+        "tradeNo": "TRD2026112944681CFB",
+        "balance": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49997.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "49997.00"
+        }
+      }
+    },
+    {
+      "name": "old JAR current schema compatibility",
+      "passed": true,
+      "details": {
+        "oldRevision": "71b7cd8e6b42547466c91ae55138aa04ae65cbc2",
+        "rules": [
+          {
+            "ruleId": "RK-01",
+            "ruleType": "ACCOUNT_STATUS",
+            "depositSingleLimit": null,
+            "outgoingSingleLimit": null,
+            "outgoingDailyLimit": null,
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          },
+          {
+            "ruleId": "RK-02",
+            "ruleType": "LIMIT_POLICY",
+            "depositSingleLimit": "50000.00",
+            "outgoingSingleLimit": "10000.00",
+            "outgoingDailyLimit": "50000.00",
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          },
+          {
+            "ruleId": "RK-06",
+            "ruleType": "FREQUENCY_MONITOR",
+            "depositSingleLimit": null,
+            "outgoingSingleLimit": null,
+            "outgoingDailyLimit": null,
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pending survives rollback",
+      "passed": true,
+      "details": {
+        "tradeNo": "TRD2026112944681CFB",
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "name": "pending converges once on old risk deployment",
+      "passed": true,
+      "details": {
+        "tradeNo": "TRD2026112944681CFB",
+        "before": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49997.00",
+          "reservedAmount": "0.00",
+          "availableBalance": "49997.00"
+        },
+        "after": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49997.01",
+          "reservedAmount": "0.00",
+          "availableBalance": "49997.01"
+        },
+        "entries": [
+          {
+            "entryId": "7213f6261d7d4fe49b368159c9e496bf",
+            "tradeNo": "TRD2026112944681CFB",
+            "entryRole": "DEPOSIT_IN",
+            "businessType": "DEPOSIT",
+            "direction": "CREDIT",
+            "amount": "0.01",
+            "bookBalanceAfter": "49997.01",
+            "occurredAt": "2026-11-29T11:25:04.329085+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "roll forward keeps current rules",
+      "passed": true,
+      "details": {
+        "rules": [
+          {
+            "ruleId": "RK-01",
+            "ruleType": "ACCOUNT_STATUS",
+            "depositSingleLimit": null,
+            "outgoingSingleLimit": null,
+            "outgoingDailyLimit": null,
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          },
+          {
+            "ruleId": "RK-02",
+            "ruleType": "LIMIT_POLICY",
+            "depositSingleLimit": "50000.00",
+            "outgoingSingleLimit": "10000.00",
+            "outgoingDailyLimit": "50000.00",
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          },
+          {
+            "ruleId": "RK-06",
+            "ruleType": "FREQUENCY_MONITOR",
+            "depositSingleLimit": null,
+            "outgoingSingleLimit": null,
+            "outgoingDailyLimit": null,
+            "enabled": true,
+            "ruleVersion": 1,
+            "updatedAt": "2026-11-29T11:24:19.851772+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "roll forward deposit",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "tradeNo": "TRD20261129D507B3E6",
+        "balance": {
+          "accountId": "ACC_S2_001",
+          "currency": "CNY",
+          "status": "ACTIVE",
+          "bookBalance": "49997.02",
+          "reservedAmount": "0.00",
+          "availableBalance": "49997.02"
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "performance_executed": false,
+  "rollback": {
+    "old_revision": "71b7cd8e6b42547466c91ae55138aa04ae65cbc2",
+    "old_jar_sha256": "e270c0f18b838d68bbc29b876a46149329d9bded1df14112d0cdd306e428781d",
+    "current_revision": "3624ddb6b9911eb3f7809573e1213d0df2bf3420",
+    "scope": "risk-service old-JAR rollback and roll-forward against the same isolated current 22-table H2 schema; other services stay current; pending deposit preserved and converged",
+    "configuration": "same explicit private datasource, service ports and internal authentication; secrets not included",
+    "pending_trade_no": "TRD2026112944681CFB"
+  }
+}

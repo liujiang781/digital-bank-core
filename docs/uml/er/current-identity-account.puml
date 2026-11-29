@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam linetype ortho
+hide empty members
+title 当前表关系 1
+entity "account\n账户表" as T_account {
+ PK id
+}
+entity "account_status_log\n账户状态变更记录表" as T_account_status_log {
+ PK id
+}
+entity "credential\n登录凭证表" as T_credential {
+ PK id
+}
+entity "customer\n客户表" as T_customer {
+ PK id
+}
+entity "staff_account_scope\n员工账户授权范围表" as T_staff_account_scope {
+ PK identity_id, account_id
+}
+entity "staff_authorization\n员工岗位授权表" as T_staff_authorization {
+ PK identity_id
+}
+entity "user_command\n用户命令幂等表" as T_user_command {
+ PK id
+}
+T_customer ||--o{ T_credential : "customer_id"
+T_customer ||--o{ T_account : "customer_id"
+T_account ||--o{ T_account_status_log : "account_id"
+T_staff_authorization ||--o{ T_staff_account_scope : "identity_id"
+@enduml

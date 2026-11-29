@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 冻结与解除冻结 序列图
+hide footbox
+autonumber
+actor "运营或授权风控" as A
+boundary "AccountController" as B
+control "AccountService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : freeze / unfreeze(reason,requestId)
+C -> C : 检查岗位、对象范围与操作原因
+C -> DB : 认领命令；锁账户和有效限制
+C -> C : 冻结：新增限制；解冻：核全部限制及解除依据
+C -> DB : 更新状态与限制；成功审计和幂等记录
+C -> B : 返回状态；B/R保持不变
+B --> A : 脱敏结果或明确失败原因
+@enduml

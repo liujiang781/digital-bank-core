@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 存款受理与渠道请求
+autonumber
+actor 客户 as U
+boundary DepositController as B
+control DepositService as S
+participant "幂等/风控/账户适配" as P
+participant MockChannelService as C
+U -> B : 账户/金额/CNY/requestId
+B -> S : 提交已核验身份
+S -> P : 同身份/业务/请求号认领
+P --> S : 新请求/同内容重放/冲突
+S -> P : 新请求校验风控并登记受理
+P --> S : 受理结果；资金未增加
+S -> C : 原tradeNo请求模拟渠道
+C --> S : SUCCESS/FAILED/UNKNOWN及依据
+S --> B : 进入确认；重放复用原单
+B --> U : 当前业务状态与tradeNo
+@enduml

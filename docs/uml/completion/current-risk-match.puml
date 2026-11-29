@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 新业务的风控准入
+start
+:读取请求、账户状态、规则版本;
+if (CNY且正金额精度合法，账户可受理?) then (是)
+ :读取启用规则和个人限额;
+ if (单笔及出账日累计/预留均允许?) then (是)
+  :ALLOW；高频命中可另记MARK;
+ else (否)
+  :REJECT，记录规则版本及原因;
+ endif
+else (否)
+ :拒绝输入或账户状态，B/R不变;
+endif
+:风险事件不等于资金流水;
+stop
+@enduml

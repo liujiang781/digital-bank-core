@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 结果流水与回单查询 序列图
+hide footbox
+autonumber
+actor "客户或运营人员" as A
+boundary "TradeQueryController\nAccountController" as B
+control "TradeQueryService\nAccountService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : 交易状态/资金流水/回单查询
+C -> C : 核对象权限；不泄露他人对象存在性
+C -> DB : 交易读取原单；流水在数据库筛选分页
+C -> C : 回单仅允许业务SUCCESS；生成模拟凭证
+C -> DB : 后台有原因查询保留审计
+C -> B : 返回快照；无权限对象404
+B --> A : 脱敏结果或明确失败原因
+@enduml

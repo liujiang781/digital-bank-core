@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 风险记录查询与告警处置 序列图
+hide footbox
+autonumber
+actor "授权风控或运营查询人员" as A
+boundary "RiskRecordController\nAlertDisposalController" as B
+control "RiskRecordService\nAlertDisposalService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : events查询或dispose(eventId,requestId,basis)
+C -> C : 核岗位、范围；校验查询原因或处置依据
+C -> DB : 查询：先过滤分页；处置：锁事件/认领动作
+C -> DB : 处置结果和原事件/原交易关联持久化
+C -> DB : 审计与幂等结果；同号重放不重复处置
+C -> B : 返回风险记录或处理结论
+B --> A : 脱敏结果或明确失败原因
+@enduml

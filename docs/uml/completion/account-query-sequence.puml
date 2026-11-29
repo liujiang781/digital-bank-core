@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 账户列表详情余额与操作记录 序列图
+hide footbox
+autonumber
+actor "客户或授权后台人员" as A
+boundary "AccountController" as B
+control "AccountService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : list / scoped / get / balance / operations
+C -> C : 客户核归属；后台核岗位/范围/查询原因
+C -> DB : 按授权条件过滤后计数与分页
+C -> DB : 读取一致快照；后台查询写审计
+C -> C : 余额按同一行计算A=B−R
+C -> B : 返回裁剪结果；不得泄露他人数据
+B --> A : 脱敏结果或明确失败原因
+@enduml

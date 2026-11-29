@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 风险记录查询与告警处置 鲁棒图
+actor "授权风控或运营查询人员" as A
+boundary "RiskRecordController\nAlertDisposalController" as B
+control "RiskRecordService\nAlertDisposalService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "RiskEvent" as E0
+C --> E0 : 读取 / 更新
+entity "RiskAlertDisposal" as E1
+C --> E1 : 读取 / 更新
+entity "AuditLog" as E2
+C --> E2 : 读取 / 更新
+note bottom of C
+查询与处置分别校验岗位/范围；处置只允许风控
+end note
+@enduml

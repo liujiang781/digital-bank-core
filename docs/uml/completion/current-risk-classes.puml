@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 转账订单与风险关联
+hide empty members
+class Transaction {
+tradeNo
+status
+}
+class TransferOrder {
+tradeNo
+payerAccountId
+payeeAccountId / externalPayeeRef
+}
+class RiskRule {
+ruleId
+ruleType
+ruleVersion
+}
+class RiskEvent {
+eventId
+tradeNo
+ruleId / ruleVersion
+result / reasonCode
+}
+Transaction "1" -- "0..1" TransferOrder
+Transaction "0..1" -- "0..*" RiskEvent
+RiskRule "1" -- "0..*" RiskEvent : 命中版本留痕
+note bottom of TransferOrder
+本行有付款/收款两个账户。
+跨行以外部标识表达收款方。
+end note
+@enduml

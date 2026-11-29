@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 存款受理渠道与入账 序列图
+hide footbox
+autonumber
+actor "客户" as A
+boundary "DepositController" as B
+control "DepositService" as C
+participant "账户/风控/渠道适配\n按消息职责调用" as EXT
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : submit(accountId,amount,currency,requestId)
+C -> C : 金额/CNY校验；幂等NEW/EXISTING/CONFLICT
+C -> DB : 保存原单与受理信息
+C -> EXT : 风控及账户受理后请求模拟入金渠道
+EXT -> C : SUCCESS / FAILED / UNKNOWN
+C -> EXT : SUCCESS：账户幂等入账；FAILED：无资金流水
+C -> DB : UNKNOWN保留未决；保存外部依据/状态
+C -> B : 返回业务状态和tradeNo
+B --> A : 脱敏结果或明确失败原因
+@enduml

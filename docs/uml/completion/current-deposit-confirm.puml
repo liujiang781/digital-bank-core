@@ -1,0 +1,30 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 存款确认与一次资金入账
+autonumber
+participant "原渠道结果" as C
+control DepositService as S
+participant AccountClient as A
+database "账户原单/余额/流水" as DB
+C -> S : 稳定结果及evidenceId
+alt SUCCESS
+ S -> A : 确认原tradeNo入账
+ A -> DB : 锁内校验依据与原单终态
+ A -> DB : 同事务B+=amount、1条入账流水、SUCCESS
+ A --> S : 当前资金结果；重复不再入账
+else FAILED
+ S -> DB : 保存失败依据；不增加B，无资金流水
+else UNKNOWN
+ S -> DB : 保持未决；保存核对次数和下次时间
+end
+note over S,DB
+GET只读；恢复扫描或授权核对推进。
+已受理业务不因随后冻结而丢失。
+end note
+@enduml

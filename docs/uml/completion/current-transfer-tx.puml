@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 本行转账的两个事务阶段
+start
+:身份/归属、金额和幂等核验;
+:预留事务：锁付款账户及额度，保存原单R;
+:提交预留，编排请求最终记账;
+:最终事务：固定顺序锁双方账户;
+if (原预留/账户状态/金额均符合?) then (是)
+ :同事务付款减B减R、收款加B
+写两条流水、消费原预留、SUCCESS;
+ :提交最终事务;
+else (否或异常)
+ :回滚最终事务，保留原预留及依据;
+ :按原单恢复/重试，不手工改余额;
+endif
+stop
+@enduml

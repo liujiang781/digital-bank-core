@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam maxMessageSize 280
+skinparam shadowing false
+hide footbox
+title 风控准入与版本留痕
+autonumber
+control TransactionService as T
+participant AccountClient as A
+control RiskCheckService as C
+database "规则 / 风险事件" as DB
+T -> A : 获取受保护账户快照与累计
+A --> T : 状态、B/R/A、日累计
+T -> C : CheckRequest金额/CNY/快照
+C -> DB : 读取启用规则及版本
+C -> C : 状态、单笔与出账累计检查
+alt 允许
+ C --> T : ALLOW和规则版本
+else 拦截
+ C -> DB : 记录规则/版本/原因/原交易
+ C --> T : REJECT；资金不变
+end
+note over T,DB
+高频MARK与准入拒绝分开；风险事件不是资金流水。
+end note
+@enduml

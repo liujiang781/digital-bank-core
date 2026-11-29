@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 注册与本人资料 序列图
+hide footbox
+autonumber
+actor "客户" as A
+boundary "CustomerController" as B
+control "CustomerService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : register / me / update
+C -> C : 校验资料；修改只允许phone/email
+C -> DB : 注册或修改：认领user_command请求键
+C -> DB : 注册：客户+凭证；修改：仅本人允许字段
+C -> DB : 写成功审计并持久化幂等结果
+C -> B : 返回脱敏资料；同号异内容409
+B --> A : 脱敏结果或明确失败原因
+@enduml

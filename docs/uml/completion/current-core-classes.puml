@@ -1,0 +1,41 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 客户账户交易与资金流水
+hide empty members
+class Customer {
+customerId
+identityId
+}
+class Account {
+accountId
+bookBalance
+reservedAmount
+availableBalance()
+}
+class Transaction {
+tradeNo
+businessType
+status
+requestId
+}
+class FundEntry {
+tradeNo
+accountId
+entryRole
+amount
+}
+Customer "1" -- "0..*" Account : 账户历史
+Account "1" -- "0..*" Transaction : 付款/入金原账户
+Transaction "1" -- "0..*" FundEntry : 实际资金效果
+Account "1" -- "0..*" FundEntry : 每条仅归一个账户
+note bottom of Account
+最多3个未注销账户；A=B−R。
+转账付款/收款按交易角色区分。
+end note
+@enduml

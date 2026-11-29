@@ -1,0 +1,17 @@
+
+user-service.log
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.BindException: Address already in use: getsockopt: 127.0.0.1:57312" [90067-232]
+Caused by: java.net.BindException: Address already in use: getsockopt
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.BindException: Address already in use: getsockopt: 127.0.0.1:57312" [90067-232]
+Caused by: java.net.BindException: Address already in use: getsockopt
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.BindException: Address already in use: getsockopt: 127.0.0.1:57312" [90067-232]
+Caused by: java.net.BindException: Address already in use: getsockopt
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.BindException: Address already in use: getsockopt: 127.0.0.1:57312" [90067-232]
+Caused by: java.net.BindException: Address already in use: getsockopt
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.BindException: Address already in use: getsockopt: 127.0.0.1:57312" [90067-232]
+Caused by: java.net.BindException: Address already in use: getsockopt
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.BindException: Address already in use: getsockopt: 127.0.0.1:57312" [90067-232]
+Caused by: java.net.BindException: Address already in use: getsockopt
+
+gateway.log
+io.netty.handler.timeout.ReadTimeoutException: null

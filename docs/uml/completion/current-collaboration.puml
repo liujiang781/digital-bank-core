@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 资金用例的边界与控制协作
+left to right direction
+boundary "资金页面/Controller" as B
+control "DepositService\nTransferService" as C
+control "IdempotencyService\n访问核验" as I
+control "PostingService\n账户资金唯一写入方" as P
+entity "Transaction\nAccountReservation" as T
+entity "Account\nFundEntry" as A
+B --> C : 输入/输出
+C --> I : 幂等与权限
+C --> P : 受理/预留/记账
+I --> T : 原单/请求键
+P --> T : 原单预留
+P --> A : 双边资金/流水同事务
+@enduml

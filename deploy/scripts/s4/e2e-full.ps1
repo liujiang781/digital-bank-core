@@ -219,3 +219,7 @@ $line = "SUMMARY total=$total pass=$pass fail=$fail skip=$skip log=$log"
 Write-Host $line
 $null = $rows.Add($line)
 $rows | Set-Content -LiteralPath $log -Encoding UTF8
+
+# A recorded FAIL must also fail the command/automation gate. SKIP remains explicit.
+if ($fail -gt 0) { exit 1 }
+exit 0

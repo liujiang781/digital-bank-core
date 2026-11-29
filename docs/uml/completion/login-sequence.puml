@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 登录与会话 序列图
+hide footbox
+autonumber
+actor "客户或后台人员" as A
+boundary "AuthController" as B
+control "SessionService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : login(identityId,password)
+C -> DB : 读取允许使用的凭据
+C -> C : BCrypt校验；读取服务端岗位和范围
+C -> C : SecureRandom令牌；保存摘要与会话
+C -> B : 返回不透明token及身份
+B -> C : 后续请求：按摘要核验会话/有效期
+B --> A : 脱敏结果或明确失败原因
+@enduml

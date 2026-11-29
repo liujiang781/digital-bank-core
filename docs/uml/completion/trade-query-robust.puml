@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 结果流水与回单查询 鲁棒图
+actor "客户或运营人员" as A
+boundary "TradeQueryController\nAccountController" as B
+control "TradeQueryService\nAccountService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "Transaction" as E0
+C --> E0 : 读取 / 更新
+entity "FundEntry" as E1
+C --> E1 : 读取 / 更新
+entity "AuditLog" as E2
+C --> E2 : 读取 / 更新
+note bottom of C
+本人或运营授权范围；后台提供reason
+end note
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 开户注销与个人限额 序列图
+hide footbox
+autonumber
+actor "客户" as A
+boundary "AccountController" as B
+control "AccountService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : open / close / limits(requestId)
+C -> DB : 同事务锁客户或账户并认领account_command
+C -> C : 开户：未注销数<3；注销：B=R=0且无未决
+C -> C : 限额：0<单笔≤日限额≤系统上限
+C -> DB : 执行变更；写操作记录/审计/幂等响应
+C -> B : 返回账户或限额；不改历史交易归属
+B --> A : 脱敏结果或明确失败原因
+@enduml

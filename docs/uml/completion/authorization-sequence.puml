@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 角色与对象范围管理 序列图
+hide footbox
+autonumber
+actor "系统管理员" as A
+boundary "RoleController" as B
+control "RoleManagementService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : 提交目标身份、角色、范围及requestId
+C -> C : 核验管理员；验证业务角色与范围
+C -> DB : 认领user_command；同号异内容409
+C -> DB : 更新staff_authorization与staff_account_scope
+C -> DB : 成功审计和幂等响应同事务提交
+C -> C : 撤销目标身份旧会话
+C -> B : 返回授权版本与实际结果
+B --> A : 脱敏结果或明确失败原因
+@enduml

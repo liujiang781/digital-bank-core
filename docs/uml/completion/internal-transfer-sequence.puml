@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 本行转账双边一致性 序列图
+hide footbox
+autonumber
+actor "客户" as A
+boundary "TransferController" as B
+control "TransferService\nPostingService" as C
+participant "账户/风控/渠道适配\n按消息职责调用" as EXT
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : submit本行转账；认领三元幂等键
+C -> EXT : 账户侧独立预留事务，持久化原单占用
+C -> EXT : postInternalTransfer(originalTrade)
+EXT -> DB : 固定账户顺序锁双方；核原预留与收款状态
+EXT -> DB : 同一事务：付款扣B减R、收款加B
+EXT -> DB : 双边流水+SUCCESS+消费原预留原子提交
+C -> B : 返回SUCCESS；失败回滚最终资金事务
+B --> A : 脱敏结果或明确失败原因
+@enduml

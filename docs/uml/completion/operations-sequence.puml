@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 运营客户列表 序列图
+hide footbox
+autonumber
+actor "运营人员" as A
+boundary "CustomerController" as B
+control "CustomerService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : customers(status,reason,page,pageSize)
+C -> C : 核运营身份、reason及分页范围
+C -> DB : 按授权条件过滤客户后计数/分页
+C -> DB : 记录查询原因及审计
+C -> B : 返回脱敏列表；不提供任意改余额能力
+B --> A : 脱敏结果或明确失败原因
+@enduml

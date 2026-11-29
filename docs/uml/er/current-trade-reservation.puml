@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam linetype ortho
+hide empty members
+title 当前表关系 2
+entity "account\n账户表" as T_account {
+ PK id
+}
+entity "account_command\n账户命令幂等表(S2)" as T_account_command {
+ PK identity_id, command_type, request_id
+}
+entity "account_reservation\n账户预留表(S2)" as T_account_reservation {
+ PK trade_no
+}
+entity "audit_log\n审计日志表" as T_audit_log {
+ PK id
+}
+entity "mock_channel_deposit\n模拟渠道入金记录表(S3)" as T_mock_channel_deposit {
+ PK trade_no
+}
+entity "trade_manual_action\n交易人工操作幂等留痕表(S3)" as T_trade_manual_action {
+ PK id
+}
+entity "transaction\n交易表" as T_transaction {
+ PK id
+}
+entity "transaction_flow\n资金流水表" as T_transaction_flow {
+ PK id
+}
+entity "transfer_order\n转账单表" as T_transfer_order {
+ PK id
+}
+T_account ||--o{ T_transaction : "account_id"
+T_transaction ||--o{ T_transaction_flow : "trade_no"
+T_account ||--o{ T_transaction_flow : "account_id"
+T_transaction ||--o{ T_transfer_order : "trade_no"
+T_account ||--o{ T_transfer_order : "payer_account_id"
+T_account ||--o{ T_transfer_order : "payee_account_id"
+T_transaction ||--o{ T_account_reservation : "trade_no"
+T_account ||--o{ T_account_reservation : "account_id"
+T_transaction ||--o{ T_mock_channel_deposit : "trade_no"
+T_account ||--o{ T_mock_channel_deposit : "account_id"
+@enduml

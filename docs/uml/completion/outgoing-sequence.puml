@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 取款与模拟跨行出账 序列图
+hide footbox
+autonumber
+actor "客户" as A
+boundary "WithdrawalController\nTransferController" as B
+control "WithdrawalService\nExternalTransferService" as C
+participant "账户/风控/渠道适配\n按消息职责调用" as EXT
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : 取款或跨行转账；稳定requestId
+C -> C : 校验身份/金额/收款信息与请求摘要
+C -> EXT : 账户受理并在独立事务预留资金/受理日额度
+C -> EXT : 调用模拟渠道；保存结果依据
+EXT -> C : SUCCESS / FAILED / UNKNOWN
+C -> EXT : 成功扣账释放预留；失败仅按原依据释放
+C -> DB : 保存终态；本地处理未完成则RECOVERING
+C -> B : UNKNOWN保留R；不能凭超时退款
+B --> A : 脱敏结果或明确失败原因
+@enduml

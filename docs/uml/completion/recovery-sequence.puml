@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 未决核对与资金恢复 序列图
+hide footbox
+autonumber
+actor "运营人员" as A
+boundary "TradeOperationsController" as B
+control "TradeOperationsService\nRecoveryScheduler" as C
+participant "账户/风控/渠道适配\n按消息职责调用" as EXT
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : reconcile / recover(tradeNo,requestId)
+C -> C : 核权限；认领同身份同动作请求键
+C -> EXT : 核对沿原渠道查询；恢复使用原明确失败依据
+EXT -> C : 稳定外部依据或仍UNKNOWN
+C -> EXT : 成功仅入账一次；失败仅释放该原单预留
+C -> DB : 原单状态+幂等动作响应+审计留痕
+C -> B : 返回当前状态；处理中不得改称成功/失败
+B --> A : 脱敏结果或明确失败原因
+@enduml

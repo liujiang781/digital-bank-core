@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 登录与会话 鲁棒图
+actor "客户或后台人员" as A
+boundary "AuthController" as B
+control "SessionService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "Credential" as E0
+C --> E0 : 读取 / 更新
+entity "SessionIdentity" as E1
+C --> E1 : 读取 / 更新
+note bottom of C
+凭据由服务端核验，客户端角色头不可信
+end note
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 角色与对象范围管理 鲁棒图
+actor "系统管理员" as A
+boundary "RoleController" as B
+control "RoleManagementService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "StaffAuthorization" as E0
+C --> E0 : 读取 / 更新
+entity "StaffAccountScope" as E1
+C --> E1 : 读取 / 更新
+entity "UserCommand" as E2
+C --> E2 : 读取 / 更新
+note bottom of C
+ADMIN管理身份与业务OPERATIONS/RISK分离
+end note
+@enduml

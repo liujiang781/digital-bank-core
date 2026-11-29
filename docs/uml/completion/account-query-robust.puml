@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 账户列表详情余额与操作记录 鲁棒图
+actor "客户或授权后台人员" as A
+boundary "AccountController" as B
+control "AccountService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "Account" as E0
+C --> E0 : 读取 / 更新
+entity "AccountStatusLog" as E1
+C --> E1 : 读取 / 更新
+entity "AuditLog" as E2
+C --> E2 : 读取 / 更新
+note bottom of C
+本人归属或后台岗位+范围；后台查询提供reason
+end note
+@enduml

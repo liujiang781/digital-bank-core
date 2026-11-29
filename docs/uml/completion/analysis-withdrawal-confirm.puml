@@ -1,0 +1,25 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+title 取款 确认与恢复阶段
+start
+:按原单请求模拟渠道并保存依据;
+if (外部明确SUCCESS?) then (是)
+  :仅一次扣B、减R并写出账流水;
+  :资金与原单终态同事务提交;
+  :SUCCESS;
+elseif (外部明确FAILED?) then (是)
+  :按原失败依据释放该单资金和额度;
+  if (本地处理完成?) then (是)
+    :FAILED;
+  else (否)
+    :RECOVERING，保留原依据重试;
+  endif
+else (UNKNOWN)
+  :保留R及额度，保持待确认;
+  :自动核对最多6次后转人工，不凭超时退款;
+endif
+:GET仅查快照；重复回执不重复资金效果;
+stop
+@enduml

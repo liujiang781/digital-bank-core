@@ -1,0 +1,1643 @@
+{
+  "baseline": "3624ddb6b9911eb3f7809573e1213d0df2bf3420",
+  "date": "2026-11-29",
+  "command": "E:\\exp\\软件工程实验\\tools\\apache-maven-3.9.11\\bin\\mvn.cmd -o -s E:\\exp\\软件工程实验\\tools\\maven-central-settings.xml -Dmaven.repo.local=E:\\exp\\软件工程实验\\tools\\maven-repository test",
+  "environment": "JDK 21, Maven 3.9.11, existing test profiles / H2 / test doubles; no live MySQL business scripts",
+  "modules": {
+    "account-service": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "common": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "gateway": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "risk-service": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "transaction-service": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "user-service": {
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "totals": {
+    "tests": 265,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testcases": [
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "backOfficeQueriesRequireReasonAndAreAudited",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "publicEndpointsRejectUnverifiedIdentityHeadersAndInvalidRequestContracts",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "repeatedOpenReturnsOneOriginalAccountAndOneSuccessfulTransaction",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "zeroBalancesDoNotPermitClosingAnAccountWithAnUnresolvedDeposit(String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "zeroBalancesDoNotPermitClosingAnAccountWithAnUnresolvedDeposit(String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "zeroBalancesDoNotPermitClosingAnAccountWithAnUnresolvedDeposit(String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "zeroBalancesDoNotPermitClosingAnAccountWithAnUnresolvedDeposit(String)[4]",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "dailyLimitIncludesSuccessfulAndReservedOutgoingByAcceptanceDay",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "ledgerFiltersAndCountsBeforePagination",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "closingAlsoChecksPendingIncomingTransfers",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "authorizationIsRecheckedBeforeReturningAnIdempotentResult",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "concurrentOpenRequestsCannotExceedThreeIncludingFrozenAccounts",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "concurrentRetriesOfOneOpenRequestCreateOneAccount",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "scopedStaffFundEntriesRequireAReasonAndCanFilterByTrade",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "allRestrictionsMustBeResolvedAndReplayingAnOldFreezeDoesNotRefreeze",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "balanceIsDerivedFromTheSameStoredSnapshotAndListRespectsScopes",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "latestEnabledPolicyControlsPersonalLimitsAndInvalidUpdatesLeaveThemUnchanged",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "auditFailureRollsBackTheStatusLogAndCommandClaim",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.AccountLifecycleIntegrationTest",
+      "name": "closedAccountsRemainQueryableAndNoLongerCountTowardTheOpenLimit",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "recoveringOutgoingTradesRejectLateSuccessAndRetainTheirReservations",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "freezeBeforeAcceptancePersistsRejectionWhileFreezeAfterAcceptanceAllowsConfirmation",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "internalSnapshotsCheckIdentityAndDoNotExposePayeeBalances",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "reserveAndWithdrawalSubmissionAreIndividuallyIdempotent",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "confirmedExternalSuccessSurvivesLocalDebitRollbackAndCanBeRetried",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "externalFailureKeepsEvidenceAndReservationWhenReleaseRollsBack",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "externalTransferChecksOriginalOrderAndRejectsSettlementWithoutReservation",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "httpBoundariesRejectForgedIdentityAndMissingInternalToken",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "depositEvidenceMustMatchAcceptedTradeAndCannotFlipFinalResult",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "externalTransferRetainsReservationUntilConfirmationAndDebitsOnlyOnce",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "acceptedRiskPassCannotBeReusedAsARejectionAndDepositFailureCannotBypassChannelResult",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "riskRejectionRequiresMatchingPersistentEvidenceAndPersistsTerminalState",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "localFailureCannotBeUsedToTurnUnknownDepositIntoFailure",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "unknownDepositCanLaterSucceedAndLateUnknownCannotEraseTerminalEvidence",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "repeatedAndConcurrentSuccessfulDepositHasOneMoneyEffect",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "lateOutgoingCompletionBelongsToOriginalAcceptanceDay",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "concurrentReservationsCannotBothPassDailyLimitFromAnOldSnapshot",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "transferFailureAtSecondFlowRollsBackBothAccountsAndCanBeSafelyRetried",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "externalReservationAndSuccessBothUseSameDailyOutgoingLimit",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "lowercaseTimeoutReasonCannotReleaseAReservedWithdrawal",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "aNonemptyEvidenceIdCannotMakeAChannelTimeoutAnExplicitDepositFailure",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "aReceiptCannotSkipAccountAcceptanceAndAWithdrawalCannotSkipReservation",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "aFailedWithdrawalKeepsItsEvidenceUntilOnlyItsReservationCanBeReleased",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "explicitDepositFailureHasNoBalanceOrFlowAndCannotLaterCreditMoney",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "httpTypeErrorsReturn400InsteadOfCoercingMoneyOrReturning500",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "replayStillChecksOriginalAmountAndTransferPayee",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.PostingIntegrationTest",
+      "name": "recoveringFailureMustReuseOriginalEvidenceAndOnlyThatEvidenceCanReleaseMoney",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "administratorCannotEnterAccountBusinessFunctions",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "internalCommandsRequireConfiguredExactServiceToken",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "genericPrincipalResolvesIdentityAndCannotGainUnscopedStaffAccess",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "verifiedS1PrincipalAdaptsStaffWithoutRequiringACustomerRecord",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "authenticatedActorScopeCannotBeChangedAfterConstruction",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "customerAuthenticationRequiresNormalVerifiedRecord",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "staffMustHaveBothApplicableRoleAndExactObjectScope",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.security.SecurityBoundaryTest",
+      "name": "identityAndRoleHeadersCannotAuthenticateARequest",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.support.InputContractTest",
+      "name": "amountRetainsCentsAtBothDecimalBoundaries",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.support.InputContractTest",
+      "name": "repeatedRequestIdCanBeSuppliedInBodyHeaderOrBoth",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.support.InputContractTest",
+      "name": "invalidAmountCannotBeRoundedOrOverflowDatabasePrecision",
+      "status": "passed"
+    },
+    {
+      "module": "account-service",
+      "class": "com.digitalbank.account.support.InputContractTest",
+      "name": "conflictingMissingOrAbbreviatedRequestIdsAreRejected",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthPathsTest",
+      "name": "onlyExactRegistrationPostIsPublic",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "acceptsValidHeaders(String, String, String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "acceptsValidHeaders(String, String, String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "acceptsValidHeaders(String, String, String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[4]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[5]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[6]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[7]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[8]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[9]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.auth.AuthTokensPathTest",
+      "name": "rejectsInvalidHeaders(String, List)[10]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "rejectedSessionCannotSupplyPrincipal",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "oldSessionResponsesDefaultToNoStaffPrivileges",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "internalPathsAlsoWorkUnderServletContext",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "internalRequestsReachModuleServiceAuthenticationWithoutUserToken(String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "internalRequestsReachModuleServiceAuthenticationWithoutUserToken(String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "internalRequestsReachModuleServiceAuthenticationWithoutUserToken(String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "internalRequestsReachModuleServiceAuthenticationWithoutUserToken(String)[4]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "trustedStaffPrincipalCarriesOnlyVerifiedRolesAndScope",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "missingUserTokenCannotBypassAuthentication(String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "missingUserTokenCannotBypassAuthentication(String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "missingUserTokenCannotBypassAuthentication(String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "downstreamBusinessErrorsAreNotRewrittenAsAuthenticationErrors",
+      "status": "passed"
+    },
+    {
+      "module": "common",
+      "class": "com.digitalbank.common.web.AuthenticationFilterTest",
+      "name": "verifiedSessionSuppliesPrincipalAndPreservesS1IdentityAttribute",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "stripsClientIdentityAndServiceHeadersOnPublicLogin",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "missingTokenNeverReachesProtectedRoutes(String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "missingTokenNeverReachesProtectedRoutes(String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "missingTokenNeverReachesProtectedRoutes(String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "rejectedSessionStopsRequest",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "duplicateAuthorizationHeadersAreRejected",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "validSessionPreservesBearerAndRemovesForgedIdentity",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "blocksInternalRoutes(String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "gateway",
+      "class": "com.digitalbank.gateway.filter.AuthenticationWebFilterTest",
+      "name": "blocksInternalRoutes(String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "listSubmitRejectsOutOfScopeAccount",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "alertDisposalRejectsOpsAdminAndBadDecision",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "accountStatusRuleCannotBeDisabled",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "listChangeAppliedAfterApprovalAndScopedByAccount",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "ruleReadAllowsOperationsAndRuleWritesForbidAdminOps",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "ruleChangeRequiresDifferentApproverAndAppliesOnApprove",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "onlyScopedRiskCanApproveTheMatchingActiveRiskRestriction",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "frequencyMarksTheFifthAcceptedOutgoingOnceWithoutChangingSettlement",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskP2ApiTest",
+      "name": "riskWriterCanDisposeAlertWithIdempotency",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskRecordApiTest",
+      "name": "adminCustomerAndEmptyScopeAreForbidden",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskRecordApiTest",
+      "name": "riskAndOperationsReadersSeeOnlyTheirAccountScopeWithJoinedTradeFields",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskRecordApiTest",
+      "name": "unauthenticatedRequestReturns401",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskRecordApiTest",
+      "name": "filtersCombineTradeRuleReasonResultAndScope",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskRecordApiTest",
+      "name": "missingReasonIllegalEnumAndBadPagingReturn400",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.controller.RiskRecordApiTest",
+      "name": "operationsReaderUsesTheSameScopeAndQueryIsAudited",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path2NonCnyIsInvalidArgument",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path7OutgoingDailyLimitExceededRejects",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path8OutgoingWithinDailyLimitPasses",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path9DepositSkipsDailyLimitCheck",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "latestEnabledPolicyWinsAndEventKeepsRuleVersion",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "invalidAmountsAreRejectedBeforeRuleEvaluation",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path5NoEnabledLimitPolicyPasses",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path1MissingTradeNoOrAccountIsInvalidArgument",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path6SingleLimitExceededRejectsWithEvent",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "outgoingWithNullDailyUsedIsTreatedAsZero",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "exactSingleLimitAndExactDailyLimitPass",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path4InactivePayeeRejectsTransfer",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckPathTest",
+      "name": "path3InactiveAccountRejectsWithStatusEvent",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "disabledPolicyFallsBackToPass",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "repeatedRejectReusesSameEventId",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "withdrawalOverDailyLimitRejects",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "depositOverSingleLimitRejects",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "activeDepositWithinLimitPassesWithoutEvent",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "frozenAccountRejectsBeforeLimitsWithEvent",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "externalTransferUsesOutgoingLimits",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "withdrawalOverSingleLimitRejects",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "withdrawalWithinLimitsPasses",
+      "status": "passed"
+    },
+    {
+      "module": "risk-service",
+      "class": "com.digitalbank.risk.service.RiskCheckServiceTest",
+      "name": "frozenPayeeRejectsOutgoingTransfer",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.channel.MockChannelServiceTest",
+      "name": "unknownModeSchedulesBoundedReconcile",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.channel.MockChannelServiceTest",
+      "name": "invalidModeIsRejectedAndKeepsPreviousValue",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.channel.MockChannelServiceTest",
+      "name": "unknownConvergesToFailedAndNeverFlipsBackToSuccess",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.channel.MockChannelServiceTest",
+      "name": "progressIsPersistedAcrossReads",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.channel.MockChannelServiceTest",
+      "name": "unknownConvergesToCurrentModeAndNeverFlipsBack",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.channel.MockChannelServiceTest",
+      "name": "createsSingleRecordWithStableChannelRequestId",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.channel.MockChannelServiceTest",
+      "name": "failedModeWritesDeclinedReasonAndEvidence",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "missingRequestIdReturns400",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "unknownChannelReturnsUnknownNotSuccess",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "invalidAmountReturns400BeforeAnyClaim",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "successfulDepositReturnsSuccessAndDetailIsReadableByOwner",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "unauthenticatedRequestReturns401",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "statusAliasSucceededMapsToStoredSuccess",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "riskRejectReturns422AndCreatesNoChannelRecord",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "nonCnyReturns400BeforeAnyClaim",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "otherIdentityCannotReadTradeAndGets404",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "replaySameRequestReturnsOriginalTradeNo",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.controller.DepositApiTest",
+      "name": "sameRequestDifferentAmountReturns409",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.security.TransactionAccessTest",
+      "name": "administratorCannotEnterTransactionBusinessFunctions",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "accountSideRejectMapsToBusinessErrorWithoutChannelRecord",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "replaySameRequestReturnsSameTradeAndDoesNotRestartOrchestration",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "nonCnyDepositIsRejectedBeforeClaim",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "successfulDepositCreatesOneTradeAndOneChannelRecord",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "riskRejectRecordsFailureWithoutAcceptOrChannelCall",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "failedChannelIsReportedAsFailedAndNeverAsSuccess",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "sameRequestDifferentAmountConflictsAndKeepsOriginalTrade",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "accountUnavailableKeepsAcceptedAndDoesNotInventChannelResult",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.DepositServiceTest",
+      "name": "unknownChannelStaysUnknownAndIsNotRecordedAsSuccess",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.ExternalTransferServiceTest",
+      "name": "repeatedWriteKeepsFirstElements",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.ExternalTransferServiceTest",
+      "name": "missingTransferOrderBlocksResumeInsteadOfGuessing",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.ExternalTransferServiceTest",
+      "name": "resumeReusesRegisteredOrderAndNeverRewrites",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.ExternalTransferServiceTest",
+      "name": "writesExternalTransferOrderOncePerClaimedTrade",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.FingerprintContractTest",
+      "name": "purposeIsTrimmedAndAmountStaysNormalized",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.FingerprintContractTest",
+      "name": "transferFingerprintBindsPayee",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.FingerprintContractTest",
+      "name": "externalTransferFingerprintBindsBankAndPayeeRef",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.FingerprintContractTest",
+      "name": "withdrawalFillsPayerInBothAccountFields",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.IdempotencyServiceTest",
+      "name": "conflictDoesNotChangeOriginalRow",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.IdempotencyServiceTest",
+      "name": "sameKeyDifferentContentConflicts",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.IdempotencyServiceTest",
+      "name": "replayAfterStatusAdvancedReturnsCurrentStatus",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.IdempotencyServiceTest",
+      "name": "sameKeySameContentReturnsOriginalTrade",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.IdempotencyServiceTest",
+      "name": "claimsNewTradeAsAccepted",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.IdempotencyServiceTest",
+      "name": "differentRequestIdsCreateSeparateTrades",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.IdempotencyServiceTest",
+      "name": "sameRequestIdForDifferentIdentityCreatesSeparateTrades",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "reconcileReportsDefinitiveResultOnceForReplayedRequest",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "recoverRejectsTradesWithoutExplicitFailureBasis",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "recoverReleasesLocalReservationOnceWithOriginalEvidence",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "writeActionsRejectMissingReasonAndInvalidRequestId",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "reconcileRecoveringPointsToRecoverAndRejectsRiskWriter",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "reconcileKeepsUnknownWhenChannelStillUnknown",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "reconcileWithoutChannelExplainsByLocalFundsOutcome",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "recoverExternalRequiresClearedFailedReceipt",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeOperationsServiceTest",
+      "name": "reconcileSameRequestWithDifferentReasonConflicts",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeQueryStatusAliasTest",
+      "name": "pendingAliasMapsToThreeOpenStates",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeQueryStatusAliasTest",
+      "name": "commaSeparatedStatusesAreUnion",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeQueryStatusAliasTest",
+      "name": "unknownStatusLiteralsStayRejected",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeQueryStatusAliasTest",
+      "name": "scopedOperatorFiltersByAccountScopeAndAuditsReason",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeQueryStatusAliasTest",
+      "name": "sevenStateLiteralsStillWork",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeQueryStatusAliasTest",
+      "name": "mapsLegacySucceededAliasToSuccess",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeQueryStatusAliasTest",
+      "name": "aliasDoesNotLoosenClaimFingerprint",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeReceiptServiceTest",
+      "name": "ownerDownloadsSuccessfulTradeReceiptWithAudit",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeReceiptServiceTest",
+      "name": "scopedOperatorCanDownloadButOtherAndOutOfScopeCannot",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeReceiptServiceTest",
+      "name": "scopedOperatorDetailReturnsSnapshotAndAuditsReason",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeReceiptServiceTest",
+      "name": "nonSuccessTradeIsRejected",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeReceiptServiceTest",
+      "name": "repeatedDownloadHasDeterministicContent",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TradeReceiptServiceTest",
+      "name": "missingTradeReturnsNotFound",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TransferServiceTest",
+      "name": "writesOneTransferOrderPerClaimedTrade",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TransferServiceTest",
+      "name": "resumeReusesRegisteredPayeeAndNeverRewrites",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TransferServiceTest",
+      "name": "repeatedWriteKeepsFirstElements",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.service.TransferServiceTest",
+      "name": "missingTransferOrderBlocksResumeInsteadOfGuessing",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.FingerprintsTest",
+      "name": "nullFieldsBehaveLikeEmptyStringsAndPurposeIsTrimmed",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.FingerprintsTest",
+      "name": "producesSha256HexOfCompactJsonArray",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.FingerprintsTest",
+      "name": "differentAmountChangesHash",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.MoneyTest",
+      "name": "parsesTwoDecimalPositiveAmounts",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.MoneyTest",
+      "name": "rejectsMalformedAmounts",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.MoneyTest",
+      "name": "invalidAmountUsesInvalidArgumentCode",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.RequestIdsTest",
+      "name": "matchingHeaderAndBodyPass",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.RequestIdsTest",
+      "name": "resolvesBodyRequestId",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.RequestIdsTest",
+      "name": "missingBothFail",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.RequestIdsTest",
+      "name": "nonUuidFails",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.RequestIdsTest",
+      "name": "canonicalizesCaseInsensitiveUuid",
+      "status": "passed"
+    },
+    {
+      "module": "transaction-service",
+      "class": "com.digitalbank.transaction.support.RequestIdsTest",
+      "name": "mismatchedHeaderAndBodyFail",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "anonymousAndMalformedTokensAreRejected",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "wrongPasswordAndUnknownIdentityHaveSameFailure",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "logoutRevokesTokenImmediately",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "invalidInputReturns400",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "loginReturnsSessionWithoutExposingCredentials",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "internalIntrospectionRequiresBothServiceAndUserCredentials",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "ownerCheckRejectsOtherCustomers",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.AuthControllerTest",
+      "name": "authenticatedIdentityDoesNotComeFromClientHeaders",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.InfrastructureTest",
+      "name": "missingRouteRemains404",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.InfrastructureTest",
+      "name": "unsafeTraceIsReplaced",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.InfrastructureTest",
+      "name": "wrongMethodRemains405",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.InfrastructureTest",
+      "name": "businessErrorUsesContractStatus",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.InfrastructureTest",
+      "name": "unexpectedErrorDoesNotExposeDetails",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.InfrastructureTest",
+      "name": "traceSurvivesInHeaderAndBody",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.repository.DemoSeedAuthenticationTest",
+      "name": "deploymentSeedUsesTheConfiguredPasswordAlgorithm(String, String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.repository.DemoSeedAuthenticationTest",
+      "name": "deploymentSeedUsesTheConfiguredPasswordAlgorithm(String, String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.repository.DemoSeedAuthenticationTest",
+      "name": "deploymentSeedUsesTheConfiguredPasswordAlgorithm(String, String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.repository.JdbcCredentialRepositoryTest",
+      "name": "identityIsBoundAsParameter",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.repository.JdbcCredentialRepositoryTest",
+      "name": "queryUsesCustomerIdentityAndMapsBothStatuses",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.service.SessionServiceTest",
+      "name": "customerOrCredentialLockInvalidatesExistingSession",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.service.SessionServiceTest",
+      "name": "capacityIsBoundedAndExpiredEntriesAreReclaimed",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.service.SessionServiceTest",
+      "name": "passwordChangeAndDeletedUserInvalidateExistingSession",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.service.SessionServiceTest",
+      "name": "tokensAreDistinctAndRevocationOnlyAffectsSelectedSession",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.service.SessionServiceTest",
+      "name": "disabledCredentialCannotLogin",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.service.SessionServiceTest",
+      "name": "sessionExpiresAtExactDeadline",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.StaffAuthorizationTest",
+      "name": "ordinaryCustomerCannotGrantItselfRolesOrScope",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.StaffAuthorizationTest",
+      "name": "ambiguousAccountScopesAreRejected(String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.StaffAuthorizationTest",
+      "name": "ambiguousAccountScopesAreRejected(String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.StaffAuthorizationTest",
+      "name": "ambiguousAccountScopesAreRejected(String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.StaffAuthorizationTest",
+      "name": "staffLoginInternalVerificationAndLogoutUseTheSameTrustedAuthorization",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.StaffAuthorizationTest",
+      "name": "configuredRoleDoesNotBypassCredentialAuthentication",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.StaffAuthorizationTest",
+      "name": "unknownRoleAndScopeWithoutRoleAreRejected",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "concurrentRegistrationReplaysCommitOneCustomer",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "roleVersionPreventsOldTokenResurrectionAfterScopeIsRestored",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "invalidAccountScopeRollsBackGrantAndAudit",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "sameAuthorizationRequestWithDifferentScopeIsConflict",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "profileCannotModifyProtectedFields(String)[1]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "profileCannotModifyProtectedFields(String)[2]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "profileCannotModifyProtectedFields(String)[3]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "profileCannotModifyProtectedFields(String)[4]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "profileCannotModifyProtectedFields(String)[5]",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "adminCanAssignScopeAndChangesInvalidateExistingSessions",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "administratorCanRevokeAuthorizationOfALockedIdentity",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "customerListReturnsOnlyScopedCustomersAndAccountsAndAuditsReason",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "duplicatePhoneRollsBackProfileAndIdempotencyRecord",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "roleReplayDoesNotIncreaseVersionAndRevocationOverridesStaticGrant",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "profileUpdateIsMaskedIdempotentAndDoesNotModifyIdentity",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "registrationCreatesVerifiedCustomerAndBcryptCredentialThenCanLogin",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "roleManagementRejectsForgedAdminAndOnlineAdminAssignment",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "registrationAuditFailureRollsBackCustomerCredentialAndCommand",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "registrationReplayAndContentConflictHaveOneEffect",
+      "status": "passed"
+    },
+    {
+      "module": "user-service",
+      "class": "com.digitalbank.user.UserManagementIntegrationTest",
+      "name": "registrationRejectsInvalidInputAndCannotClaimConfiguredStaffIdentity",
+      "status": "passed"
+    }
+  ],
+  "cwd": "E:\\exp\\软件工程实验\\digital-bank-core\\backend"
+}

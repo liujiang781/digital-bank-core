@@ -1,0 +1,24 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+title 存款 受理阶段
+start
+:客户提交账户、金额、币种和requestId;
+:核验会话、归属和输入;
+if (请求已存在?) then (同内容)
+  :返回原tradeNo与当前状态;
+  stop
+elseif (同号异内容?) then (是)
+  :409冲突，资金不变;
+  stop
+endif
+:登记原单并校验账户与风控;
+if (校验通过?) then (是)
+  :受理存款，不增加B;
+  :进入渠道/确认阶段;
+else (否)
+  :REJECTED并记录原因，无资金流水;
+endif
+stop
+@enduml

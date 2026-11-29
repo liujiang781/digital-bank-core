@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam linetype ortho
+hide empty members
+title 当前表关系 3
+entity "account_status_log\n账户状态变更记录表" as T_account_status_log {
+ PK id
+}
+entity "risk_alert_disposal\n风险告警处置留痕表(S3 专用)" as T_risk_alert_disposal {
+ PK id
+}
+entity "risk_change_approval\n风控审批留痕表(S3 专用)" as T_risk_change_approval {
+ PK id
+}
+entity "risk_change_request\n风控变更审批单表(S3 专用)" as T_risk_change_request {
+ PK id
+}
+entity "risk_event\n风险事件表" as T_risk_event {
+ PK id
+}
+entity "risk_freeze_release\n风险冻结解除依据表" as T_risk_freeze_release {
+ PK restriction_id
+}
+entity "risk_list_entry\n风险名单条目表(S3 专用)" as T_risk_list_entry {
+ PK id
+}
+entity "risk_rule\n风控规则表" as T_risk_rule {
+ PK id
+}
+entity "transaction\n交易表" as T_transaction {
+ PK id
+}
+T_account_status_log ||--o{ T_risk_freeze_release : "restriction_id"
+T_transaction ||--o{ T_risk_event : "trade_no"
+T_risk_rule ||--o{ T_risk_event : "rule_id"
+@enduml

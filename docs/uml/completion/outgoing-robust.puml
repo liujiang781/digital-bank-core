@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 取款与模拟跨行出账 鲁棒图
+actor "客户" as A
+boundary "WithdrawalController\nTransferController" as B
+control "WithdrawalService\nExternalTransferService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "Transaction" as E0
+C --> E0 : 读取 / 更新
+entity "AccountReservation" as E1
+C --> E1 : 读取 / 更新
+entity "TransferOrder" as E2
+C --> E2 : 读取 / 更新
+note bottom of C
+本人付款账户；跨行需模拟银行与收款标识
+end note
+@enduml

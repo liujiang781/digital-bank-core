@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam maxMessageSize 280
+skinparam sequenceMessageAlign center
+skinparam linetype ortho
+title 账户查询与后台审计
+autonumber
+actor "本人或授权后台" as U
+boundary AccountController as B
+control AccountService as S
+database "Account/AuditLog" as DB
+U -> B : 账户/分页；后台reason
+B -> S : 已核验身份
+S -> S : 本人归属或岗位+范围+原因
+S -> DB : 按授权过滤；读同一账户快照
+DB --> S : B/R/状态；不推进记账
+S -> S : A=B−R并裁剪敏感信息
+S -> DB : 后台查询审计
+S --> B : 余额或有权分页
+B --> U : 结果或403/对象隐藏404
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+left to right direction
+title 冻结与解除冻结 鲁棒图
+actor "运营或授权风控" as A
+boundary "AccountController" as B
+control "AccountService" as C
+A --> B : 业务输入
+B --> C : 已核验身份与请求
+entity "Account" as E0
+C --> E0 : 读取 / 更新
+entity "AccountStatusLog" as E1
+C --> E1 : 读取 / 更新
+entity "RiskFreezeRelease" as E2
+C --> E2 : 读取 / 更新
+note bottom of C
+运营可解冻；风控只登记风险解除依据
+end note
+@enduml

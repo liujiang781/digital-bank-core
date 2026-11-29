@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 280
+skinparam Padding 8
+title 规则与名单双人审批 序列图
+hide footbox
+autonumber
+actor "风控申请人与不同审批人" as A
+boundary "RuleChangeController\nRiskListController" as B
+control "RuleChangeService\nRiskListService" as C
+database "主库 / 会话仓储" as DB
+A -> B : 选择本组对应业务
+B -> C : 提交RULE或LIST变更及requestId
+C -> DB : 只保存PENDING；不立即改规则/名单
+B -> C : 另一授权身份approve / reject
+C -> DB : 锁审批单；校验状态、版本、请求幂等
+C -> C : 拒绝自批；APPROVE应用，REJECT不应用
+C -> DB : 同事务记审批、更新目标与状态/版本
+C -> B : 返回APPLIED或REJECTED
+B --> A : 脱敏结果或明确失败原因
+@enduml

@@ -33,7 +33,7 @@ if (金额不合法？\nBR-01) then (是)
   stop
 endif
 
-if (payer/payee 状态非 NORMAL？\nBR-03) then (是)
+if (payer/payee 状态非 ACTIVE？\nBR-03) then (是)
   :写 RiskEvent(RK-01, 1,\nACCOUNT_STATUS, REJECT);
   :返回 REJECT;
   stop

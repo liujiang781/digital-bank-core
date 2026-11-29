@@ -1,0 +1,2334 @@
+{
+  "schema_sha256": "e44aaafcd6311ac9569415d5158f4d25c202e50ecba9d6fd602ad26989e329bc",
+  "tables": [
+    {
+      "name": "customer",
+      "label": "客户表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "客户业务标识(表间外键口径)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "身份标识(对外交互/幂等登记口径), 与 customer_id 是不同的东西",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "客户名称",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "手机号",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "邮箱",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "real_name_status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'UNVERIFIED'",
+          "comment": "实名状态: UNVERIFIED=未实名, VERIFIED=已实名, REJECTED=实名未通过",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'NORMAL'",
+          "comment": "客户状态: NORMAL=正常, FROZEN=冻结(待B确认客户级冻结是否存在), CANCELLED=注销",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "创建时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "乐观锁版本号",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_customer_customer_id (customer_id)",
+        "UNIQUE KEY uk_customer_identity_id (identity_id)",
+        "UNIQUE KEY uk_customer_phone (phone)",
+        "KEY idx_customer_status (status)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_customer_status CHECK (status IN ('NORMAL', 'FROZEN', 'CANCELLED'))",
+        "CONSTRAINT chk_customer_real_name_status CHECK (real_name_status IN ('UNVERIFIED', 'VERIFIED', 'REJECTED'))"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "credential",
+      "label": "登录凭证表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "所属客户业务标识",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "用户名",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "密码哈希(不可逆)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "credential_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'USERNAME'",
+          "comment": "凭证类型: USERNAME=用户名, MOBILE=手机号, EMAIL=邮箱",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'NORMAL'",
+          "comment": "凭证状态: NORMAL=正常, LOCKED=锁定, CANCELLED=注销",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "创建时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "乐观锁版本号",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_credential_username (username)",
+        "KEY idx_credential_customer (customer_id)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_credential_type CHECK (credential_type IN ('USERNAME', 'MOBILE', 'EMAIL'))",
+        "CONSTRAINT chk_credential_status CHECK (status IN ('NORMAL', 'LOCKED', 'CANCELLED'))"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_credential_customer FOREIGN KEY (customer_id) REFERENCES customer (customer_id)"
+      ]
+    },
+    {
+      "name": "account",
+      "label": "账户表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "账户业务标识",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "所属客户业务标识",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "currency",
+          "type": "CHAR(3)",
+          "nullable": false,
+          "default": "'CNY'",
+          "comment": "币种(课程模拟仅人民币)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'ACTIVE'",
+          "comment": "账户状态: ACTIVE=正常, FROZEN=冻结, CLOSED=注销",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "book_balance",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "0.00",
+          "comment": "账面余额 B",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "reserved_amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "0.00",
+          "comment": "预留金额 R",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "personal_single_limit",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "个人单笔出账限额(NULL=沿用规则)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "personal_daily_limit",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "个人日累计限额(NULL=沿用规则)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "创建时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "乐观锁版本号",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_account_account_id (account_id)",
+        "KEY idx_account_customer (customer_id)",
+        "KEY idx_account_status (status)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_account_currency CHECK (currency = 'CNY')",
+        "CONSTRAINT chk_account_status CHECK (status IN ('ACTIVE', 'FROZEN', 'CLOSED'))",
+        "CONSTRAINT chk_account_book_balance CHECK (book_balance >= 0)",
+        "CONSTRAINT chk_account_reserved CHECK (reserved_amount >= 0 AND reserved_amount <= book_balance)",
+        "CONSTRAINT chk_account_personal_single_limit CHECK (personal_single_limit IS NULL OR personal_single_limit > 0)",
+        "CONSTRAINT chk_account_personal_daily_limit CHECK (personal_daily_limit IS NULL OR personal_daily_limit > 0)"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_account_customer FOREIGN KEY (customer_id) REFERENCES customer (customer_id)"
+      ]
+    },
+    {
+      "name": "account_status_log",
+      "label": "账户状态变更记录表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "账户业务标识",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "previous_status",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "变更前状态",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "new_status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "变更后状态",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "change_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "变更原因",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "operator_identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "操作人身份(系统或人工)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "变更时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间(只追加表不更新)",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "版本号(形式保留)",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "KEY idx_account_status_log_account_created (account_id, created_at)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_account_status_log_new CHECK (new_status IN ('ACTIVE', 'FROZEN', 'CLOSED'))",
+        "CONSTRAINT chk_account_status_log_prev CHECK (previous_status IS NULL OR previous_status IN ('ACTIVE', 'FROZEN', 'CLOSED'))"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_account_status_log_account FOREIGN KEY (account_id) REFERENCES account (account_id)"
+      ]
+    },
+    {
+      "name": "risk_freeze_release",
+      "label": "风险冻结解除依据表",
+      "columns": [
+        {
+          "name": "restriction_id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "approved_by",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "basis",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "approved_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (restriction_id)"
+      ],
+      "checks": [],
+      "foreign": [
+        "CONSTRAINT fk_risk_freeze_release_restriction FOREIGN KEY (restriction_id) REFERENCES account_status_log(id)"
+      ]
+    },
+    {
+      "name": "transaction",
+      "label": "交易表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "交易流水号(全局唯一)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "发起身份(幂等键首维), 多态引用: 客户=值域同 customer.identity_id, 运营/系统为各自身份标识, 故不建外键",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "business_type",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "业务类型: DEPOSIT/WITHDRAWAL/INTERNAL_TRANSFER/EXTERNAL_TRANSFER/ACCOUNT_OPEN(与C基线一致)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "请求号(客户端生成)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_hash",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "请求内容摘要(SHA-256), 同键异内容判冲突",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "付款方主账户(ACCOUNT_OPEN 时为本次新开账户标识, 同事务内先建账户)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "交易金额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "currency",
+          "type": "CHAR(3)",
+          "nullable": false,
+          "default": "'CNY'",
+          "comment": "币种",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'ACCEPTED'",
+          "comment": "状态: ACCEPTED/PROCESSING/UNKNOWN/SUCCESS/RECOVERING/FAILED/REJECTED(7态, 字面量与图2-8/2-12一致)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "channel_evidence_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "渠道凭证号(模拟外部回执)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "last_channel_result",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "最近渠道结果",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "last_checked_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "最近查询时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "failure_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "失败或拒绝原因",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "accepted_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "受理时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "completed_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "完成时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "创建时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "乐观锁版本号",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_transaction_trade_no (trade_no)",
+        "UNIQUE KEY uk_transaction_request (identity_id, business_type, request_id)",
+        "KEY idx_transaction_request_lookup (request_id)",
+        "KEY idx_transaction_account_created (account_id, created_at)",
+        "KEY idx_transaction_accepted_account (accepted_at, account_id)",
+        "KEY idx_transaction_status (status)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_transaction_amount CHECK (amount > 0 OR (business_type = 'ACCOUNT_OPEN' AND amount = 0))",
+        "CONSTRAINT chk_transaction_currency CHECK (currency = 'CNY')",
+        "CONSTRAINT chk_transaction_business_type CHECK (business_type IN ('DEPOSIT', 'WITHDRAWAL', 'INTERNAL_TRANSFER', 'EXTERNAL_TRANSFER', 'ACCOUNT_OPEN'))",
+        "CONSTRAINT chk_transaction_status CHECK (status IN ('ACCEPTED', 'PROCESSING', 'UNKNOWN', 'SUCCESS', 'RECOVERING', 'FAILED', 'REJECTED'))"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_transaction_account FOREIGN KEY (account_id) REFERENCES account (account_id)"
+      ]
+    },
+    {
+      "name": "transaction_flow",
+      "label": "资金流水表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "entry_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "流水标识(全局唯一)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "交易流水号(双方流水同一 trade_no)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "账户业务标识",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "entry_role",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "流水角色: TRANSFER_OUT/TRANSFER_IN/DEPOSIT_IN/WITHDRAW_OUT",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "direction",
+          "type": "VARCHAR(8)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "资金方向: DEBIT=出账, CREDIT=入账",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "变动金额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "book_balance_after",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "记账后账面余额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "资金发生时间(对应 occurred_at)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间(只追加表不更新)",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "版本号(形式保留)",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_transaction_flow_entry_id (entry_id)",
+        "UNIQUE KEY uk_transaction_flow_role (trade_no, account_id, entry_role)",
+        "KEY idx_transaction_flow_account_created (account_id, created_at)",
+        "KEY idx_transaction_flow_trade_no (trade_no)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_transaction_flow_amount CHECK (amount > 0)",
+        "CONSTRAINT chk_transaction_flow_balance CHECK (book_balance_after >= 0)",
+        "CONSTRAINT chk_transaction_flow_direction CHECK (direction IN ('DEBIT', 'CREDIT'))",
+        "CONSTRAINT chk_transaction_flow_role CHECK (entry_role IN ('TRANSFER_OUT', 'TRANSFER_IN', 'DEPOSIT_IN', 'WITHDRAW_OUT'))"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_transaction_flow_transaction FOREIGN KEY (trade_no) REFERENCES `transaction` (trade_no)",
+        "CONSTRAINT fk_transaction_flow_account FOREIGN KEY (account_id) REFERENCES account (account_id)"
+      ]
+    },
+    {
+      "name": "transfer_order",
+      "label": "转账单表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "transfer_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "转账单标识(全局唯一)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "交易流水号(一交易一转账单)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "transfer_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "转账类型: INTERNAL=本行, EXTERNAL=跨行",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "payer_account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "付款方账户",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "payee_account_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "收款方账户(本行必填, 跨行为空)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "external_bank_code",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "外部银行代码(跨行必填)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "external_payee_ref",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "外部收款方引用(跨行必填, 脱敏)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "转账金额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "currency",
+          "type": "CHAR(3)",
+          "nullable": false,
+          "default": "'CNY'",
+          "comment": "币种",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "clearing_status",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "'NOT_APPLICABLE'",
+          "comment": "清算状态: NOT_APPLICABLE/SUBMITTED/UNKNOWN/CONFIRMED_SUCCESS/CONFIRMED_FAILURE",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "创建时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "乐观锁版本号",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_transfer_order_transfer_id (transfer_id)",
+        "UNIQUE KEY uk_transfer_order_trade_no (trade_no)",
+        "KEY idx_transfer_order_payer (payer_account_id)",
+        "KEY idx_transfer_order_payee (payee_account_id)",
+        "KEY idx_transfer_order_clearing (clearing_status)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_transfer_order_amount CHECK (amount > 0)",
+        "CONSTRAINT chk_transfer_order_currency CHECK (currency = 'CNY')",
+        "CONSTRAINT chk_transfer_order_type CHECK (transfer_type IN ('INTERNAL', 'EXTERNAL'))",
+        "CONSTRAINT chk_transfer_order_accounts CHECK (payee_account_id IS NULL OR payer_account_id <> payee_account_id)",
+        "CONSTRAINT chk_transfer_order_conditional CHECK (\n        (transfer_type = 'INTERNAL'\n            AND payee_account_id IS NOT NULL\n            AND external_bank_code IS NULL\n            AND external_payee_ref IS NULL\n            AND clearing_status = 'NOT_APPLICABLE')\n        OR\n        (transfer_type = 'EXTERNAL'\n            AND payee_account_id IS NULL\n            AND external_bank_code IS NOT NULL\n            AND external_payee_ref IS NOT NULL\n            AND clearing_status IN ('SUBMITTED', 'UNKNOWN', 'CONFIRMED_SUCCESS', 'CONFIRMED_FAILURE'))\n    )"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_transfer_order_transaction FOREIGN KEY (trade_no) REFERENCES `transaction` (trade_no)",
+        "CONSTRAINT fk_transfer_order_payer FOREIGN KEY (payer_account_id) REFERENCES account (account_id)",
+        "CONSTRAINT fk_transfer_order_payee FOREIGN KEY (payee_account_id) REFERENCES account (account_id)"
+      ]
+    },
+    {
+      "name": "risk_rule",
+      "label": "风控规则表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "rule_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "规则标识(RK-01 账户状态, RK-02 限额策略, RK-06 高频出账)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "rule_type",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "规则类型: LIMIT_POLICY/ACCOUNT_STATUS/FREQUENCY_MONITOR",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "deposit_single_limit",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "存款单笔限额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "outgoing_single_limit",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "出账单笔限额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "outgoing_daily_limit",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "出账日累计限额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "enabled",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "1",
+          "comment": "是否启用: 0=否, 1=是",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "rule_version",
+          "type": "INT",
+          "nullable": false,
+          "default": "1",
+          "comment": "规则版本",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "创建时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "乐观锁版本号",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_risk_rule_rule_id (rule_id)",
+        "KEY idx_risk_rule_type_enabled (rule_type, enabled)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_risk_rule_type CHECK (rule_type IN ('LIMIT_POLICY', 'ACCOUNT_STATUS', 'FREQUENCY_MONITOR'))",
+        "CONSTRAINT chk_risk_rule_enabled CHECK (enabled IN (0, 1))",
+        "CONSTRAINT chk_risk_rule_version CHECK (rule_version > 0)",
+        "CONSTRAINT chk_risk_rule_limits_positive CHECK (\n        (deposit_single_limit IS NULL OR deposit_single_limit > 0)\n        AND (outgoing_single_limit IS NULL OR outgoing_single_limit > 0)\n        AND (outgoing_daily_limit IS NULL OR outgoing_daily_limit > 0)\n    )",
+        "CONSTRAINT chk_risk_rule_limits_shape CHECK (\n        (rule_type = 'LIMIT_POLICY'\n            AND deposit_single_limit IS NOT NULL\n            AND outgoing_single_limit IS NOT NULL\n            AND outgoing_daily_limit IS NOT NULL)\n        OR\n        (rule_type IN ('ACCOUNT_STATUS', 'FREQUENCY_MONITOR')\n            AND deposit_single_limit IS NULL\n            AND outgoing_single_limit IS NULL\n            AND outgoing_daily_limit IS NULL)\n    )"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "risk_event",
+      "label": "风险事件表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "事件标识(全局唯一)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "关联交易流水号",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "rule_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "命中规则标识",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "rule_version",
+          "type": "INT",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "命中时的规则版本",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "operator_identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "操作身份(SYSTEM 或人工)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "reason_code",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "原因码: ACCOUNT_STATUS/SINGLE_LIMIT/DAILY_LIMIT/HIGH_FREQUENCY",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "result",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "判定结果: PASS/REJECT/MARK",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "命中时间(对应 occurred_at)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间(只追加表不更新)",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "版本号(形式保留)",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_risk_event_event_id (event_id)",
+        "KEY idx_risk_event_trade_no (trade_no)",
+        "KEY idx_risk_event_rule_created (rule_id, created_at)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_risk_event_result CHECK (result IN ('PASS', 'REJECT', 'MARK'))",
+        "CONSTRAINT chk_risk_event_reason CHECK (reason_code IN ('ACCOUNT_STATUS', 'SINGLE_LIMIT', 'DAILY_LIMIT', 'HIGH_FREQUENCY'))",
+        "CONSTRAINT chk_risk_event_rule_version CHECK (rule_version > 0)"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_risk_event_transaction FOREIGN KEY (trade_no) REFERENCES `transaction` (trade_no)",
+        "CONSTRAINT fk_risk_event_rule FOREIGN KEY (rule_id) REFERENCES risk_rule (rule_id)"
+      ]
+    },
+    {
+      "name": "risk_alert_disposal",
+      "label": "风险告警处置留痕表(S3 专用)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "decision",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "basis",
+          "type": "VARCHAR(1000)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_hash",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "trace_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_alert_disposal (event_id, identity_id, request_id)",
+        "KEY idx_alert_disposal_event (event_id)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_alert_decision CHECK (decision IN ('CONFIRMED', 'FALSE_POSITIVE', 'ESCALATED'))"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "risk_change_request",
+      "label": "风控变更审批单表(S3 专用)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "change_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "change_type",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "target_ref",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'PENDING'",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "submitted_by",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "submit_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_hash",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "approved_by",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "approval_note",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "decided_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_change_request (change_type, submitted_by, request_id)",
+        "UNIQUE KEY uk_change_id (change_id)",
+        "KEY idx_change_status (status, created_at)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_change_type CHECK (change_type IN ('RULE', 'LIST'))",
+        "CONSTRAINT chk_change_status CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED', 'APPLIED'))"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "risk_change_approval",
+      "label": "风控审批留痕表(S3 专用)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "change_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "decision",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_hash",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_change_approval (change_id, identity_id, request_id)",
+        "KEY idx_approval_change (change_id)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_approval_decision CHECK (decision IN ('APPROVE', 'REJECT'))"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "risk_list_entry",
+      "label": "风险名单条目表(S3 专用)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "entry_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "list_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "subject_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "subject_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "reason_code",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "enabled",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "1",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "rule_version",
+          "type": "INT",
+          "nullable": false,
+          "default": "1",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "change_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_by",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "approved_by",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "审批人身份(risk-service ListEntryView 需要)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": true
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_list_entry (entry_id)",
+        "UNIQUE KEY uk_list_subject (list_type, subject_type, subject_id)",
+        "KEY idx_list_subject (subject_type, subject_id)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_list_type CHECK (list_type IN ('BLACKLIST', 'WHITELIST'))",
+        "CONSTRAINT chk_list_subject_type CHECK (subject_type IN ('ACCOUNT', 'CUSTOMER'))",
+        "CONSTRAINT chk_list_enabled CHECK (enabled IN (0, 1))"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "audit_log",
+      "label": "审计日志表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "operator_identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "操作者身份",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "动作: LOGIN/ACCOUNT_FREEZE/TRANSFER_REJECT 等",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "target_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "操作对象类型: account/transaction 等",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "target_ref",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "操作对象业务标识",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "原因",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "result",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "结果: SUCCESS/FAILURE/REJECT 或人工核对结论码",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "关联交易流水号",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "ip_address",
+          "type": "VARCHAR(45)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "客户端IP(兼容IPv6)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "操作时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间(只追加表不更新)",
+          "auto": false,
+          "onupdate": true
+        },
+        {
+          "name": "version",
+          "type": "INT UNSIGNED",
+          "nullable": false,
+          "default": "1",
+          "comment": "版本号(形式保留)",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "KEY idx_audit_log_operator_created (operator_identity_id, created_at)",
+        "KEY idx_audit_log_trade_no (trade_no)",
+        "KEY idx_audit_log_target (target_type, target_ref)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_audit_log_result CHECK (result IS NULL OR CHAR_LENGTH(result) <= 64)"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "account_command",
+      "label": "账户命令幂等表(S2)",
+      "columns": [
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "command_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_hash",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "result_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (identity_id, command_type, request_id)"
+      ],
+      "checks": [],
+      "foreign": []
+    },
+    {
+      "name": "account_reservation",
+      "label": "账户预留表(S2)",
+      "columns": [
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": true
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (trade_no)",
+        "KEY idx_reservation_account_day (account_id, created_at, status)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_reservation_amount CHECK (amount > 0)",
+        "CONSTRAINT chk_reservation_status CHECK (status IN ('RESERVED', 'CONSUMED', 'RELEASED'))"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_reservation_trade FOREIGN KEY (trade_no) REFERENCES `transaction`(trade_no)",
+        "CONSTRAINT fk_reservation_account FOREIGN KEY (account_id) REFERENCES account(account_id)"
+      ]
+    },
+    {
+      "name": "mock_channel_deposit",
+      "label": "模拟渠道入金记录表(S3)",
+      "columns": [
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "原交易流水号(一笔交易一条模拟渠道记录)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "channel_request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "渠道请求标识, 固定为 CHD+trade_no, 重试不更换",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "入金账户",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "入金金额",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "currency",
+          "type": "CHAR(3)",
+          "nullable": false,
+          "default": "'CNY'",
+          "comment": "币种",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "result",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "渠道结果: SUCCESS/FAILED/UNKNOWN, 明确结果只能由 UNKNOWN 收敛, 终态不翻转",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "渠道凭证号, 明确结果时必填",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "reason_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "FAILED 必填如 CHANNEL_DECLINED; UNKNOWN 可填 CHANNEL_TIMEOUT",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "observed_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "取得本次结果的东八区时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "reconcile_attempts",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "comment": "未知结果自动核对次数(持久化, 不因扫描或重启重置)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "next_check_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "下次自动核对时间, 空表示暂停自动核对",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "manual_review_required",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "0",
+          "comment": "自动核对耗尽后转人工核对",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "创建时间",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "更新时间",
+          "auto": false,
+          "onupdate": true
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (trade_no)",
+        "UNIQUE KEY uk_channel_request (channel_request_id)",
+        "KEY idx_channel_next_check (manual_review_required, next_check_at)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_channel_amount CHECK (amount > 0)",
+        "CONSTRAINT chk_channel_currency CHECK (currency = 'CNY')",
+        "CONSTRAINT chk_channel_result CHECK (result IN ('SUCCESS', 'FAILED', 'UNKNOWN'))"
+      ],
+      "foreign": [
+        "CONSTRAINT fk_channel_trade FOREIGN KEY (trade_no) REFERENCES `transaction`(trade_no)",
+        "CONSTRAINT fk_channel_account FOREIGN KEY (account_id) REFERENCES account(account_id)"
+      ]
+    },
+    {
+      "name": "trade_manual_action",
+      "label": "交易人工操作幂等留痕表(S3)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "主键ID",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "运营身份(服务端会话核验)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "动作: RECONCILE/RECOVER",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "运营填写的 UUID 请求号",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_hash",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "请求内容 SHA-256, 同键异内容报冲突",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "trade_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "关联交易流水号",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "result_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "幂等结果快照(JSON)",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "首次执行时间",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_manual_action (identity_id, action, request_id)",
+        "KEY idx_manual_action_trade (trade_no, action, created_at)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_manual_action CHECK (action IN ('RECONCILE', 'RECOVER'))"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "user_command",
+      "label": "用户命令幂等表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": true,
+          "onupdate": false
+        },
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "business_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_id",
+          "type": "CHAR(36)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "request_hash",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "response_json",
+          "type": "TEXT",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE KEY uk_user_command_request (identity_id, business_type, request_id)"
+      ],
+      "checks": [],
+      "foreign": []
+    },
+    {
+      "name": "staff_authorization",
+      "label": "员工岗位授权表",
+      "columns": [
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "role_id",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": "NULL",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "version",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": "1",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "comment": "",
+          "auto": false,
+          "onupdate": true
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (identity_id)"
+      ],
+      "checks": [
+        "CONSTRAINT chk_staff_role CHECK (role_id IS NULL OR role_id IN ('OPERATIONS', 'RISK'))"
+      ],
+      "foreign": []
+    },
+    {
+      "name": "staff_account_scope",
+      "label": "员工账户授权范围表",
+      "columns": [
+        {
+          "name": "identity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "无显式默认值",
+          "comment": "",
+          "auto": false,
+          "onupdate": false
+        }
+      ],
+      "keys": [
+        "PRIMARY KEY (identity_id, account_id)"
+      ],
+      "checks": [],
+      "foreign": [
+        "CONSTRAINT fk_staff_scope_authorization FOREIGN KEY (identity_id)\n        REFERENCES staff_authorization (identity_id)"
+      ]
+    }
+  ]
+}

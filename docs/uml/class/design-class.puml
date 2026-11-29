@@ -121,7 +121,7 @@ RiskRule "1" -- "0..*" RiskEvent : 命中版本
 note top of Account
   BR-02：未注销账户数 ≤ 3，历史总数不限。
   BR-04：A=B-R；B≥0；0≤R≤B。
-  AccountStatus = NORMAL / FROZEN / CLOSED。
+  AccountStatus = ACTIVE / FROZEN / CLOSED。
   新存款准入与受理提交须重检状态。
   UC-AC-07：注销须 B=R=0 且无未决交易。
   解冻：全部有效限制解除、具风险解除依据并经运营授权。
@@ -129,8 +129,8 @@ end note
 note bottom of Transaction
   幂等键 = (identityId, businessType, requestId)。
   requestHash 使用规范化业务内容；同键异内容冲突。
-  状态：RECEIVED、REJECTED、PROCESSING、PENDING、
-  SUCCEEDED、RECOVERING、FAILED。
+  状态：ACCEPTED、REJECTED、PROCESSING、UNKNOWN、
+  SUCCESS、RECOVERING、FAILED。
   markPending() 不得覆盖终态；旧已受理继续确认。
 end note
 note bottom of FundEntry
@@ -141,7 +141,7 @@ end note
 note bottom of TransferOrder
   本行转账必须有 payeeAccountId。
   跨行使用外部银行及收款标识；payer 必为本行账户。
-  C 相关属性和操作是本地协作建议，尚未经 C 确认。
+  设计抽象与当前源码的对应见主报告第5章。
 end note
 legend bottom
   来源：本地《实验一需求规格说明书》整合版 v1.2，表1-4、BR-01～05、BR-09、BR-11/12～20。
