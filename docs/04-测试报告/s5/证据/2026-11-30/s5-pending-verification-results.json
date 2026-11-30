@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-30",
+  "scope": "实验三遗留待验证项补充验证",
+  "source": "http://localhost:5173",
+  "method": "Playwright 驱动 Chromium，真实登录并操作页面；数据库只读核对",
+  "accounts": ["UID-000001", "OPS-ADMIN", "OPS-RISK"],
+  "results": [
+    {
+      "id": "V-01",
+      "item": "取款超限分支",
+      "report_ref": "3.2.4.2（原写「超限分支未通过新交易验证」）",
+      "operation": "UID-000001 登录，取款页选择 ACC-0001，金额 20000.00，提交并确认",
+      "result": "SUCCEEDED（业务层拒绝）",
+      "message": "风控拒绝: SINGLE_LIMIT_EXCEEDED",
+      "limit_source": "risk_rule RK-02 outgoing_single_limit = 10000.00",
+      "screenshots": ["截图/03-withdraw-overlimit-form.png", "截图/05-withdraw-overlimit-result.png"],
+      "verified": true
+    },
+    {
+      "id": "V-02",
+      "item": "三笔补测交易的完整资金账核对",
+      "report_ref": "3.2.4.2 / 3.2.5.2（原写「未单独核对完整资金账」）",
+      "operation": "只读查询 transaction 与 transaction_flow",
+      "result": "三笔交易均为 SUCCESS，资金流水与金额、方向一致",
+      "records": [
+        {"tradeNo": "TRD20261123A0F2CD0F", "type": "WITHDRAWAL", "amount": "1.00", "flow": "ACC-0001 WITHDRAW_OUT DEBIT 1.00"},
+        {"tradeNo": "TRD20261123D98A1E5B", "type": "INTERNAL_TRANSFER", "amount": "1.00", "flow": "ACC-0001 TRANSFER_OUT DEBIT 1.00；ACC-0002 TRANSFER_IN CREDIT 1.00"},
+        {"tradeNo": "TRD202611233C4837BF", "type": "EXTERNAL_TRANSFER", "amount": "1.00", "flow": "ACC-0001 TRANSFER_OUT DEBIT 1.00"}
+      ],
+      "verified": true
+    },
+    {
+      "id": "V-03",
+      "item": "后台按授权范围查账户",
+      "report_ref": "3.2.8.1 / 3.2.8.2（原写「本次未执行授权、冻结解冻或人工恢复」中的查询部分）",
+      "operation": "OPS-ADMIN 登录，运营管理页填写查询原因并点「查询账户」",
+      "result": "SUCCEEDED，返回 ACC-0001 与 ACC-0002，无报错",
+      "reason": "截图核验：后台账户范围查询",
+      "screenshots": ["截图/07-ops-scoped-accounts.png"],
+      "verified": true
+    },
+    {
+      "id": "V-04",
+      "item": "风险控制页面五个标签与冻结解除审批入口",
+      "report_ref": "3.2.9.2（原写「审批、名单和事件列表暂无数据或等待查询」）",
+      "operation": "OPS-RISK 登录，逐个查看标签，切到冻结解除审批",
+      "result": "五个标签齐全；解除审批页有查询原因输入框与查询按钮，空列表提示正常",
+      "tabs": ["风控规则", "变更审批", "风险名单", "风险记录", "冻结解除审批"],
+      "screenshots": ["截图/08-risk-rules.png", "截图/09-risk-release.png"],
+      "verified": true
+    },
+    {
+      "id": "V-05",
+      "item": "冻结与解冻操作链路",
+      "report_ref": "3.2.8.2（原写「本次未执行冻结解冻」）",
+      "operation": "OPS-ADMIN 冻结 ACC-0001，再由 OPS-ADMIN 解冻还原",
+      "result": "冻结提示「账户已冻结」，状态 FROZEN；解冻提示「账户已解冻」，状态回到 ACTIVE",
+      "balance_before": "50192.00",
+      "balance_after": "50192.00",
+      "restored": true,
+      "screenshots": ["截图/10-freeze-prompt.png", "截图/11-after-freeze.png", "截图/13-ops-before-unfreeze.png", "截图/14-unfreeze-prompt.png", "截图/15-after-unfreeze.png"],
+      "verified": true
+    }
+  ],
+  "not_verified": [
+    {
+      "item": "取款余额不足分支",
+      "reason": "ACC-0001 可用余额 50192.00，系统单笔出账上限 10000.00 先于余额判断触发，现有参数下无法构造余额不足场景。未生成截图。"
+    },
+    {
+      "item": "取款未知结果分支",
+      "reason": "需要模拟渠道返回 UNKNOWN，当前环境 MOCK_CHANNEL_RESULT=SUCCESS，未改动服务配置。未生成截图。"
+    },
+    {
+      "item": "冻结解除审批链路（风控登记解除结论 → 运营解冻）",
+      "reason": "本次冻结由 OPS-ADMIN 发起，来源为 OPERATIONS；解除审批列表只列 RISK 来源冻结，故查询为空。此前 2026-11-19 已用 RISK 来源冻结做过真实联调并通过，本次未重复。"
+    },
+    {
+      "item": "前端超过 100 条收款记录加载",
+      "reason": "属于已记录的前端实现边界（每账户只读前 100 条流水），不是操作可验证项，需改代码才能完善。"
+    },
+    {
+      "item": "交易原单列表统一显示正号",
+      "reason": "属于已记录的前端显示缺陷，需改代码才能完善。"
+    }
+  ],
+  "notes": "本次操作产生的冻结已全部解冻，ACC-0001 与 ACC-0002 余额和状态均回到基线。"
+}
