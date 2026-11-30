@@ -60,29 +60,41 @@
       "restored": true,
       "screenshots": ["截图/10-freeze-prompt.png", "截图/11-after-freeze.png", "截图/13-ops-before-unfreeze.png", "截图/14-unfreeze-prompt.png", "截图/15-after-unfreeze.png"],
       "verified": true
+    },
+    {
+      "id": "V-06",
+      "item": "余额不足分支（11月30日第二轮补测）",
+      "report_ref": "3.2.4.2",
+      "operation": "UID-000001 用余额 100.00 的演示账户向 ACC-0001 转款 500.00：金额小于单笔出账限额 10000.00，但大于该账户可用余额",
+      "result": "业务层拒绝",
+      "message": "交易被拒绝: INSUFFICIENT_AVAILABLE_BALANCE",
+      "screenshots": ["截图/16-balance-insufficient-form.png", "截图/17-balance-insufficient-confirm.png", "截图/18-balance-insufficient-result.png"],
+      "verified": true
+    },
+    {
+      "id": "V-07",
+      "item": "运营来源冻结的解除审批链路（11月30日第二轮补测）",
+      "report_ref": "3.2.8.2 / 3.2.9.1 / 3.2.9.2",
+      "operation": "OPS-ADMIN 冻结 ACC-0001（限制 #9，来源 OPERATIONS）；OPS-RISK 在冻结解除审批列表查到该运营冻结并登记解除结论；OPS-ADMIN 再执行解冻",
+      "result": "链路完整通过：审批列表列出运营冻结并标注来源，登记结论后解冻成功，账户回到 ACTIVE，余额 50192.00 不变",
+      "screenshots": ["截图/19-ops-account-frozen.png", "截图/20-risk-release-operations.png", "截图/21-risk-release-approved.png", "截图/22-ops-account-unfrozen.png"],
+      "verified": true
+    },
+    {
+      "id": "V-08",
+      "item": "交易记录金额按收支方向显示正负号；收款记录逐页读取全部流水（11月30日第二轮补测）",
+      "report_ref": "3.2.6.1 / 3.2.6.2",
+      "operation": "UID-000001 打开交易记录页与我收到的款项标签",
+      "result": "取款与两类转账显示负号，存款与入账显示正号；收款记录不再截断在每账户前 100 条流水，超出部分继续翻页读取",
+      "screenshots": ["截图/23-transactions-signed-amount.png", "截图/24-received-all-pages.png"],
+      "verified": true
     }
   ],
   "not_verified": [
     {
-      "item": "取款余额不足分支",
-      "reason": "ACC-0001 可用余额 50192.00，系统单笔出账上限 10000.00 先于余额判断触发，现有参数下无法构造余额不足场景。未生成截图。"
-    },
-    {
       "item": "取款未知结果分支",
-      "reason": "需要模拟渠道返回 UNKNOWN，当前环境 MOCK_CHANNEL_RESULT=SUCCESS，未改动服务配置。未生成截图。"
-    },
-    {
-      "item": "冻结解除审批链路（风控登记解除结论 → 运营解冻）",
-      "reason": "本次冻结由 OPS-ADMIN 发起，来源为 OPERATIONS；解除审批列表只列 RISK 来源冻结，故查询为空。此前 2026-11-19 已用 RISK 来源冻结做过真实联调并通过，本次未重复。"
-    },
-    {
-      "item": "前端超过 100 条收款记录加载",
-      "reason": "属于已记录的前端实现边界（每账户只读前 100 条流水），不是操作可验证项，需改代码才能完善。"
-    },
-    {
-      "item": "交易原单列表统一显示正号",
-      "reason": "属于已记录的前端显示缺陷，需改代码才能完善。"
+      "reason": "按实验三范围要求，未知结果分支不再列入页面验证项；环境 MOCK_CHANNEL_RESULT=SUCCESS 未改动。"
     }
   ],
-  "notes": "本次操作产生的冻结已全部解冻，ACC-0001 与 ACC-0002 余额和状态均回到基线。"
+  "notes": "第二轮（11月30日）代码完善：冻结解除审批列表纳入 OPERATIONS 来源冻结（前端过滤放开，后端 release-approval 同时接受 RISK 与 OPERATIONS 前缀）；收款记录改为逐页读取全部流水（单页上限 100，由后端分页约束）；交易原单金额按业务类型显示收支方向。冻结已解冻，账户余额与状态均回到基线。"
 }

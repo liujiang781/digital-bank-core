@@ -41,7 +41,7 @@ const events = ref([])
 const eventsLoading = ref(false)
 const eventQuery = reactive({ result: '', reasonCode: '', reason: '' })
 
-// 风控冻结解除审批（运营解冻的前置步骤）：列出授权范围内缺少解除结论的 RISK 冻结
+// 风控冻结解除审批（运营解冻的前置步骤）：列出授权范围内缺少解除结论的 RISK 与 OPERATIONS 冻结
 const releaseQuery = reactive({ reason: '' })
 const releaseRows = ref([])
 const releaseLoading = ref(false)
@@ -197,8 +197,15 @@ async function loadReleaseRows() {
     const rows = []
     for (const acc of res.data?.items || []) {
       for (const r of acc.restrictions || []) {
-        if (r.source === 'RISK' && !r.releaseApproved) {
-          rows.push({ accountId: acc.accountId, restrictionId: r.restrictionId, reason: r.reason })
+        // 运营冻结（OPERATIONS）与风控冻结（RISK）都要进入解除审批列表，
+        // 否则运营发起的冻结在风控侧永远查不到，链路断在前端过滤这一步。
+        if (!r.releaseApproved && (r.source === 'RISK' || r.source === 'OPERATIONS')) {
+          rows.push({
+            accountId: acc.accountId,
+            restrictionId: r.restrictionId,
+            source: r.source,
+            reason: r.reason
+          })
         }
       }
     }
@@ -353,11 +360,18 @@ onMounted(() => { loadRules(); loadChanges() })
               @keyup.enter="loadReleaseRows"
             />
             <el-button type="primary" @click="loadReleaseRows">查询待解除冻结</el-button>
-            <span class="readonly-hint">运营解冻前，风控须对每条 RISK 冻结给出解除结论</span>
+            <span class="readonly-hint">运营解冻前，风控须对每条 RISK 与 OPERATIONS 冻结给出解除结论</span>
           </div>
           <el-table :data="releaseRows" v-loading="releaseLoading" stripe empty-text="填写查询原因后点击查询">
             <el-table-column prop="accountId" label="账户编号" min-width="150" />
             <el-table-column prop="restrictionId" label="限制编号" width="120" />
+            <el-table-column label="来源" width="130">
+              <template #default="{ row }">
+                <el-tag :type="row.source === 'RISK' ? 'warning' : 'info'" size="small">
+                  {{ row.source === 'RISK' ? '风控冻结' : '运营冻结' }}
+                </el-tag>
+              </template>
+            </el-table-column>
             <el-table-column prop="reason" label="冻结原因" min-width="220" show-overflow-tooltip />
             <el-table-column label="操作" width="140" fixed="right">
               <template #default="{ row }">

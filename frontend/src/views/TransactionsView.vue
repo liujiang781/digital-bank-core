@@ -114,7 +114,8 @@ const statusOptions = [
   'ACCEPTED', 'REJECTED', 'PROCESSING', 'UNKNOWN', 'SUCCESS', 'RECOVERING', 'FAILED'
 ]
 
-// 收款记录：从本人所有账户的资金流水里取入账（CREDIT）记录
+// 收款记录：从本人所有账户的资金流水里取入账（CREDIT）记录。
+// 逐页读取直到该账户流水取完，不再只读前 100 条、也不用本地截断掩盖超出部分。
 async function loadReceived() {
   loading.value = true
   try {
@@ -125,10 +126,14 @@ async function loadReceived() {
     }
     const accounts = accRes.data.items || []
     const all = []
+    // 后端分页上限为 100，超过会被判为分页参数不合法。
+    const pageSize = 100
     for (const acc of accounts) {
-      const res = await getFundEntries(acc.accountId, { page: 1, pageSize: 100 })
-      if (res.code === 'SUCCEEDED') {
-        for (const e of res.data.items || []) {
+      for (let page = 1; page <= 200; page += 1) {
+        const res = await getFundEntries(acc.accountId, { page, pageSize })
+        if (res.code !== 'SUCCEEDED') break
+        const items = res.data?.items || []
+        for (const e of items) {
           if (e.direction !== 'CREDIT') continue
           all.push({
             tradeNo: e.tradeNo,
@@ -140,6 +145,9 @@ async function loadReceived() {
             roleLabel: e.entryRole === 'TRANSFER_IN' ? '转入' : '存入'
           })
         }
+        const total = Number(res.data?.total ?? 0)
+        if (items.length < pageSize) break
+        if (total > 0 && page * pageSize >= total) break
       }
     }
     let filtered = all
@@ -230,6 +238,14 @@ async function showEntries(tradeNo) {
   }
 }
 
+// 交易原单只记录发起方金额（正数），按业务类型判断收支方向：
+// 取款和两类转账是出账，显示负号；存款显示正号。收款记录一律正号。
+function amountSign(row) {
+  if (tab.value === 'received') return '+'
+  const outgoing = ['WITHDRAWAL', 'INTERNAL_TRANSFER', 'EXTERNAL_TRANSFER']
+  return outgoing.includes(row.businessType) ? '-' : '+'
+}
+
 function search() {
   rows.page = 1
   load(true)
@@ -316,8 +332,12 @@ onMounted(() => {
             <el-tag v-else type="success">{{ row.roleLabel }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="金额" width="130" align="right">
-          <template #default="{ row }">+{{ formatAmount(row.amount) }}</template>
+        <el-table-column label="金额" width="140" align="right">
+          <template #default="{ row }">
+            <span :class="amountSign(row) === '-' ? 'amt-out' : 'amt-in'">
+              {{ amountSign(row) }}{{ formatAmount(row.amount) }}
+            </span>
+          </template>
         </el-table-column>
         <el-table-column prop="createdAt" label="时间" min-width="170" />
         <el-table-column v-if="tab === 'initiated'" label="操作" width="330" fixed="right">
@@ -424,6 +444,14 @@ onMounted(() => {
   display: flex;
   gap: 12px;
   margin-bottom: 12px;
+}
+.amt-in {
+  color: var(--el-color-success);
+  font-weight: 600;
+}
+.amt-out {
+  color: var(--el-color-danger);
+  font-weight: 600;
 }
 .backoffice-hint {
   margin-bottom: 12px;

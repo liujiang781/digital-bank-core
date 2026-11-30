@@ -110,19 +110,24 @@ class RiskP2ApiTest {
         mockMvc.perform(post(path, OUT_SCOPE, 1002).header("Authorization", "Bearer " + RISK1_TOKEN)
                         .contentType(MediaType.APPLICATION_JSON).content(basis))
                 .andExpect(status().isForbidden());
-        for (long restrictionId : new long[] {1002, 1003}) {
+        for (long restrictionId : new long[] {1002}) {
             mockMvc.perform(post(path, IN_SCOPE, restrictionId).header("Authorization", "Bearer " + RISK1_TOKEN)
                             .contentType(MediaType.APPLICATION_JSON).content(basis))
                     .andExpect(jsonPath("$.code").value("ACCOUNT_STATUS_INVALID"));
         }
+        // 运营来源（OPERATIONS）的冻结同样要能在风控侧出具解除结论
+        mockMvc.perform(post(path, IN_SCOPE, 1003).header("Authorization", "Bearer " + RISK1_TOKEN)
+                        .contentType(MediaType.APPLICATION_JSON).content(basis))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.restrictionId").value(1003));
         for (int replay = 0; replay < 2; replay++) {
             mockMvc.perform(post(path, IN_SCOPE, 1001).header("Authorization", "Bearer " + RISK1_TOKEN)
                             .contentType(MediaType.APPLICATION_JSON).content(basis))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.restrictionId").value(1001));
         }
-        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM risk_freeze_release", Integer.class));
-        assertEquals(1, jdbc.queryForObject(
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM risk_freeze_release", Integer.class));
+        assertEquals(2, jdbc.queryForObject(
                 "SELECT COUNT(*) FROM audit_log WHERE action = 'RISK_FREEZE_RELEASE_APPROVE'", Integer.class));
         assertEquals("FROZEN", jdbc.queryForObject("SELECT status FROM account WHERE account_id = ?", String.class, IN_SCOPE));
     }
